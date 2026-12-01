@@ -64,7 +64,8 @@ export default function BriefForm({ variant = 'project' }: { variant?: 'project'
     const check = checkBrief(data, startedAt.current, Date.now());
 
     if (!check.ok && check.reason === 'bot') {
-      // Look successful to the bot, send nothing
+      // Look successful to the bot, send nothing, but log it so a rushed real visitor isn't lost silently
+      track('Brief blocked', { reason: data.get('botcheck') ? 'honeypot' : 'too fast', form: sprint ? 'sprint' : 'contact' });
       setStatus('success');
       form.reset();
       return;
