@@ -129,6 +129,8 @@ export type Project = {
   preview?: { src: string; alt: string };
   /** Brand assets shown as square tiles under the preview; bg fills around transparent images */
   gallery?: { src: string; alt: string; bg: string; caption: string; fill?: boolean }[];
+  /** Shows the scroll-driven brand story (components/brand-story, drawn for SDMT) before the identity tiles */
+  brandStory?: boolean;
   /** Full brand guide (a standalone page in public/) and a few of its sheets as screenshots */
   guide?: { href: string; sheets: { src: string; alt: string; caption: string; width: number; height: number }[] };
   /** Interactive walkthrough subpage, featured as a card on the case study */
@@ -296,6 +298,7 @@ export const PROJECTS: Project[] = [
       src: '/assets/projects/sdmt-preview.webp',
       alt: 'Homepage of the SDMT website, with the headline "Film çekiyoruz" over a purple backdrop',
     },
+    brandStory: true,
     gallery: [
       {
         src: '/assets/projects/sdmt-badge.webp',

@@ -1,6 +1,7 @@
 'use client';
 
 import { useMemo, useRef, useState } from 'react';
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
 import GlyphText, { glyphAspect } from './glyph/GlyphText';
@@ -20,6 +21,9 @@ import Story from './case-study/Story';
 import Strip, { usePass, useStrip } from './case-study/Strip';
 import { LIME, PROJECTS, SITE_URL, TESTIMONIALS, type Project } from '@/lib/site';
 
+// Only the case study that has one downloads it
+const BrandStory = dynamic(() => import('./brand-story/BrandStory'));
+
 const CHAPTERS_ID = 'chapters';
 
 /**
@@ -31,6 +35,7 @@ function chaptersFor(project: Project, hasReviews: boolean): ChapterMeta[] {
     { id: 'overview', label: 'Overview', show: true },
     { id: 'results', label: 'Results', show: !!project.stats },
     { id: 'website', label: 'Website', show: !!project.preview || !!project.screens },
+    { id: 'brand-story', label: 'Brand story', show: !!project.brandStory },
     { id: 'identity', label: 'Identity', show: !!project.gallery },
     { id: 'guide', label: 'Brand guide', show: !!project.guide },
     { id: 'compare', label: 'Before / After', show: !!project.comparisons },
@@ -381,6 +386,8 @@ export default function CaseStudy({ slug }: { slug: string }) {
                 <Website project={project} />
               </Chapter>
             )}
+
+            {project.brandStory && <BrandStory meta={meta('brand-story')} />}
 
             {project.gallery && (
               <Chapter meta={meta('identity')} title="The identity">
