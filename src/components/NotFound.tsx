@@ -17,7 +17,7 @@ const CAP = 'min(24vw, 34svh)';
 
 /** The "0" of 404, drawn on the same 7×7 grid as every glyph icon */
 const ZERO = ['.#####.', '##...##', '##...##', '##...##', '##...##', '##...##', '.#####.'];
-const SHUFFLE: IconName[] = ['smiley', 'heart', 'sparkle', 'flower', 'bolt', 'eye', 'x', 'diamond', 'target'];
+const SHUFFLE: IconName[] = ['smiley', 'heart', 'star', 'flower', 'bolt', 'eye', 'x', 'diamond', 'target'];
 
 const toggle = (rows: string[], r: number, c: number, on: boolean) =>
   rows.map((row, y) => (y === r ? row.slice(0, c) + (on ? '#' : '.') + row.slice(c + 1) : row));
@@ -25,7 +25,6 @@ const toggle = (rows: string[], r: number, c: number, on: boolean) =>
 // 404: the zero is a tile you can draw on
 export default function NotFound() {
   const [rows, setRows] = useState<string[]>(ZERO);
-  const [homeHover, setHomeHover] = useState(false);
   const [drawn, setDrawn] = useState(false);
   /** While a pointer is held down: the value being painted (on or off) */
   const [painting, setPainting] = useState<boolean | null>(null);
@@ -68,17 +67,17 @@ export default function NotFound() {
   const isZero = rows.join() === ZERO.join();
 
   return (
-    <main className="dot-grid relative flex min-h-svh flex-col bg-ink px-5 pb-8 pt-6 text-paper sm:px-8">
+    <main className="relative flex min-h-svh flex-col bg-ink px-5 pb-8 pt-6 text-paper sm:px-8">
       <header className="flex items-center justify-between pr-20">
-        <Link href="/" className="group flex items-center gap-3" aria-label="Cheerio Studios — home">
+        <Link href="/" className="group flex items-center gap-3" aria-label="Cheerio Studios, home">
           <CheerioLogo size={28} color={LIME} className="transition-transform duration-500 ease-glyph group-hover:rotate-180" />
           <span className="label text-paper">Cheerio Studios</span>
         </Link>
-        <span className="note hidden text-mute sm:block">( Page not found )</span>
+        <span className="label hidden text-mute sm:block">Page not found</span>
       </header>
 
       <div className="flex flex-1 flex-col items-center justify-center py-12">
-        <h1 className="sr-only">404 — page not found</h1>
+        <h1 className="sr-only">404, page not found</h1>
 
         {/* 4 [ tile ] 4 */}
         <div className="flex max-w-full items-center justify-center" style={{ gap: `calc(${CAP} * 0.16)` }}>
@@ -135,8 +134,8 @@ export default function NotFound() {
           transition={{ duration: 0.8, ease: EASE, delay: 0.9 }}
         >
           <div>
-            <p className="mb-4 font-serif text-[clamp(1.8rem,3.4vw,2.8rem)] leading-tight text-paper">
-              This page said <span className="text-lime">cheerio.</span>
+            <p className="mb-4 font-display text-[clamp(1.8rem,3.4vw,2.8rem)] font-bold leading-tight tracking-tight text-paper">
+              This page said cheerio.
             </p>
             <p className="text-lg leading-relaxed text-mute">
               The link is broken or the page has moved.{' '}
@@ -150,20 +149,15 @@ export default function NotFound() {
               <Link
                 href="/"
                 data-umami-event="404 home"
-                onPointerEnter={() => setHomeHover(true)}
-                onPointerLeave={() => setHomeHover(false)}
-                className="group flex items-center gap-4 rounded-full bg-lime py-3 pl-7 pr-3 text-ink"
+                className="block label rounded-full bg-lime px-8 py-5 text-[1.05rem] font-bold text-ink transition-colors duration-300 hover:bg-paper"
               >
-                <span className="label text-[0.8rem] font-bold">Back to the studio</span>
-                <span className="grid h-11 w-11 place-items-center rounded-full bg-ink text-lime">
-                  <Glyph shapes={['arrowRight', 'smiley']} active={homeHover ? 1 : 0} size={18} radius={0.5} />
-                </span>
+                Back to the studio
               </Link>
             </Magnetic>
             <button
               type="button"
               onClick={shuffle}
-              className="label rounded-full border border-lime/40 px-6 py-[1.35rem] font-bold text-lime transition-colors duration-300 hover:bg-lime hover:text-ink"
+              className="label rounded-full border border-lime/40 px-6 py-5 font-bold text-lime transition-colors duration-300 hover:bg-lime hover:text-ink"
             >
               Shuffle
             </button>
@@ -171,7 +165,7 @@ export default function NotFound() {
               <button
                 type="button"
                 onClick={() => setRows(ZERO)}
-                className="label rounded-full border border-ink-3 px-6 py-[1.35rem] font-bold text-mute transition-colors duration-300 hover:border-paper hover:text-paper"
+                className="label rounded-full border border-ink-3 px-6 py-5 font-bold text-mute transition-colors duration-300 hover:border-paper hover:text-paper"
               >
                 Reset
               </button>
@@ -181,7 +175,7 @@ export default function NotFound() {
       </div>
 
       <footer className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3">
-        <span className="label text-mute">( 404 )</span>
+        <span className="label text-mute">404</span>
         <nav aria-label="Other places to go" className="flex flex-wrap gap-x-8 gap-y-3">
           {[
             ['Services', '/#services'],
@@ -190,7 +184,7 @@ export default function NotFound() {
             ['Contact', '/#contact'],
           ].map(([name, href]) => (
             <Link key={href} href={href} className="label text-paper transition-colors hover:text-lime">
-              ( {name} )
+              {name}
             </Link>
           ))}
         </nav>

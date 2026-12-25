@@ -10,7 +10,7 @@ export default function ProjectLogo({ project, className = '' }: { project: Proj
   if (!logo) {
     return (
       <span className={`grid h-full w-full place-items-center bg-ink-2 p-[10%] text-center ${className}`}>
-        <span className="font-display text-[clamp(1.1rem,2.2vw,1.9rem)] font-bold uppercase leading-[0.95] tracking-tight text-paper">
+        <span className="font-display text-[clamp(1.1rem,2.2vw,1.9rem)] font-bold leading-[0.95] tracking-tight text-paper">
           {project.client}
         </span>
       </span>

@@ -15,25 +15,23 @@ export const SPRINT = {
 };
 
 export const SPRINT_SUMMARY =
-  'A conversion-focused landing page and mini brand kit for SaaS founders, designed and built in 7 days. Fixed scope, fixed price.';
+  'A conversion-focused landing page and mini brand kit for SaaS founders, designed and built in 7 days at a fixed price.';
 
 type Tile = { title: string; copy: string; icons: [IconName, IconName] };
+type Point = { title: string; copy: string };
 
-export const SPRINT_GAPS: Tile[] = [
+export const SPRINT_GAPS: Point[] = [
   {
     title: "Visitors can't tell what it does",
     copy: "If the first screen doesn't explain the product, people leave before they ever see the good part.",
-    icons: ['eye', 'x'],
   },
   {
     title: 'It looks like a side project',
     copy: 'A page that feels unfinished makes a solid product feel risky to sign up for.',
-    icons: ['browser', 'sparkle'],
   },
   {
     title: 'Every change waits on a developer',
     copy: 'New feature, new pricing, new headline: you should be able to ship it the same afternoon.',
-    icons: ['pointer', 'bolt'],
   },
 ];
 
@@ -46,7 +44,7 @@ export const SPRINT_INCLUDED: Tile[] = [
   {
     title: 'Mini brand kit',
     copy: 'Logo refinement, colour palette, type pairing and 5 social templates, so your launch posts match the page.',
-    icons: ['eye', 'sparkle'],
+    icons: ['eye', 'smiley'],
   },
   {
     title: 'Launch-ready',

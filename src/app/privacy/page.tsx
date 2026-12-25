@@ -59,15 +59,15 @@ export default function Page() {
       <main className="bg-ink px-5 pb-24 pt-10 text-paper sm:px-8">
         <div className="mx-auto max-w-3xl">
           <Link href="/" className="label text-mute transition-colors hover:text-lime">
-            ← Back to the main page
+            Back to the main page
           </Link>
-          <h1 className="mb-3 mt-16 font-display text-[clamp(2.4rem,6vw,4.5rem)] font-bold uppercase leading-none tracking-tight">
+          <h1 className="mb-3 mt-16 font-display text-[clamp(2.4rem,6vw,4.5rem)] font-bold leading-none tracking-tight">
             Privacy Policy
           </h1>
           <p className="label mb-16 text-mute">Last updated {UPDATED}</p>
           {SECTIONS.map((s) => (
             <section key={s.heading} className="mb-12">
-              <h2 className="mb-4 font-display text-2xl font-bold uppercase tracking-tight text-lime">{s.heading}</h2>
+              <h2 className="mb-4 font-display text-2xl font-bold tracking-tight text-lime">{s.heading}</h2>
               {s.body.map((p) => (
                 <p key={p} className="mb-4 text-lg leading-relaxed text-mute">
                   {p}

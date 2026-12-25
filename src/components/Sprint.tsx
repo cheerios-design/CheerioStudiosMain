@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useRef, useState } from 'react';
+import { useMemo, useRef } from 'react';
 import Link from 'next/link';
 import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
 import GlyphText from './glyph/GlyphText';
@@ -11,7 +11,7 @@ import BriefForm from './BriefForm';
 import Footer from './sections/Footer';
 import PixelBand from './sections/PixelBand';
 import { ServiceRow } from './sections/Services';
-import { ValueTile } from './sections/About';
+import { PointRows } from './sections/About';
 import Chapter, { EASE, type ChapterMeta } from './case-study/Chapter';
 import ChapterRail from './case-study/ChapterRail';
 import { useLenis } from './SmoothScroll';
@@ -31,14 +31,14 @@ import {
 const CHAPTERS_ID = 'chapters';
 const BRIEF_ID = 'brief';
 
-// Same chapter pattern as the case studies: numbered as they appear
+// Same chapter pattern as the case studies
 const CHAPTERS: ChapterMeta[] = [
   { id: 'gap', label: 'The gap' },
   { id: 'included', label: 'Included' },
   { id: 'process', label: 'Process' },
   { id: 'price', label: 'Price' },
   { id: 'faq', label: 'FAQ' },
-].map((c, i, all) => ({ ...c, num: String(i + 1).padStart(2, '0'), total: String(all.length).padStart(2, '0') }));
+];
 
 const meta = (id: string) => CHAPTERS.find((c) => c.id === id)!;
 const usd = (n: number) => `$${n.toLocaleString('en-US')}`;
@@ -46,8 +46,6 @@ const usd = (n: number) => `$${n.toLocaleString('en-US')}`;
 export default function Sprint() {
   const reduce = useReducedMotion();
   const lenis = useLenis();
-  const [ctaHover, setCtaHover] = useState(false);
-  const [priceHover, setPriceHover] = useState(false);
 
   const founding = SPRINT.foundingSpots > 0;
   const price = founding ? SPRINT.foundingPrice : SPRINT.regularPrice;
@@ -57,11 +55,10 @@ export default function Sprint() {
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 200, damping: 30 });
 
-  // The title drifts down and fades as the hero scrolls away
+  // The title drifts down as the hero scrolls away
   const heroRef = useRef<HTMLElement>(null);
   const { scrollYProgress: heroProgress } = useScroll({ target: heroRef, offset: ['start start', 'end start'] });
   const heroY = useTransform(heroProgress, [0, 1], [0, 140]);
-  const heroOpacity = useTransform(heroProgress, [0, 0.85], [1, 0]);
 
   /** Glide to a section on this page */
   const jump = (id: string) => (e: React.MouseEvent) => {
@@ -105,31 +102,19 @@ export default function Sprint() {
       <ChapterRail chapters={CHAPTERS} wrapperId={CHAPTERS_ID} />
 
       <main className="bg-ink">
-        <header ref={heroRef} className="dot-grid relative flex min-h-[100svh] flex-col px-5 pb-10 pt-6 sm:px-8">
+        <header ref={heroRef} className="relative flex min-h-[100svh] flex-col px-5 pb-10 pt-6 sm:px-8">
           <div className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col">
             <div className="flex items-center justify-between pr-20">
               <Link href="/" className="group flex items-center gap-3">
                 <CheerioLogo size={28} color={LIME} className="transition-transform duration-500 ease-glyph group-hover:rotate-180" />
                 <span className="label text-paper">Cheerio Studios</span>
               </Link>
-              <Link href="/#services" className="note hidden text-mute transition-colors hover:text-lime sm:block">
-                ( Back to all services )
+              <Link href="/#services" className="label hidden text-mute transition-colors hover:text-lime sm:block">
+                All services
               </Link>
             </div>
 
-            <motion.div className="mt-auto pt-20" style={reduce ? undefined : { y: heroY, opacity: heroOpacity }}>
-              <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
-                <GlyphText text={`${SPRINT.days} DAYS`} size="clamp(2.6rem, 8vw, 7rem)" className="text-lime" hoverColor="var(--color-paper)" decorative interactive />
-                <motion.span
-                  className="grid h-24 w-24 place-items-center rounded-tile bg-lime text-ink sm:h-32 sm:w-32"
-                  initial={{ scale: 0, rotate: -30 }}
-                  animate={{ scale: 1, rotate: 0 }}
-                  transition={{ type: 'spring', stiffness: 140, damping: 14, delay: 0.3 }}
-                >
-                  <Glyph shapes={['bolt', 'sparkle', 'smiley']} size="58%" interval={2200} />
-                </motion.span>
-              </div>
-
+            <motion.div className="mt-auto pt-20" style={reduce ? undefined : { y: heroY }}>
               <GlyphText as="h1" text={'LAUNCH\nSPRINT'} fit="width" leading={2} delay={0.2} className="text-paper" />
 
               <motion.div
@@ -139,10 +124,9 @@ export default function Sprint() {
                 transition={{ duration: 0.7, ease: EASE, delay: 0.8 }}
               >
                 <div className="max-w-xl">
-                  <p className="label mb-4 text-lime">For SaaS founders</p>
                   <p className="text-lg leading-relaxed text-mute">
-                    <span className="text-paper">Your product is ready. Your page should be too.</span> A conversion-focused
-                    landing page and mini brand kit, designed and built in {SPRINT.days} days. Fixed scope, fixed price.
+                    <span className="text-paper">Your product is ready. Your page should be too.</span> For SaaS founders:
+                    a conversion-focused landing page and mini brand kit, designed and built in {SPRINT.days} days at a fixed price.
                   </p>
                 </div>
                 <Magnetic>
@@ -151,14 +135,9 @@ export default function Sprint() {
                     onClick={jump(BRIEF_ID)}
                     data-umami-event="Sprint CTA"
                     data-umami-event-from="hero"
-                    onPointerEnter={() => setCtaHover(true)}
-                    onPointerLeave={() => setCtaHover(false)}
-                    className="group flex items-center gap-4 rounded-full bg-lime py-3 pl-7 pr-3 text-ink"
+                    className="block label rounded-full bg-lime px-8 py-5 text-[1.05rem] font-bold text-ink transition-colors duration-300 hover:bg-paper"
                   >
-                    <span className="label text-[0.8rem] font-bold">{cta}</span>
-                    <span className="grid h-11 w-11 place-items-center rounded-full bg-ink text-lime transition-transform duration-500 ease-glyph group-hover:rotate-90">
-                      <Glyph shapes={['arrow', 'sparkle']} active={ctaHover ? 1 : 0} size={18} radius={0.5} />
-                    </span>
+                    {cta}
                   </a>
                 </Magnetic>
               </motion.div>
@@ -168,22 +147,18 @@ export default function Sprint() {
 
         {/* The offer in three numbers */}
         <section aria-label="The sprint at a glance" className="px-5 pt-10 sm:px-8">
-          <dl className="mx-auto grid max-w-[1440px] gap-px overflow-hidden rounded-tile border border-ink-3 bg-ink-3 sm:grid-cols-3">
-            {stats.map((st, i) => (
-              <motion.div
+          <dl className="mx-auto grid max-w-[1440px] gap-10 border-t border-ink-3 pt-10 sm:grid-cols-[1fr_1fr_1.2fr]">
+            {stats.map((st) => (
+              <div
                 key={st.label}
-                className="flex flex-col gap-3 bg-ink p-8 sm:p-10"
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, ease: EASE, delay: i * 0.08 }}
+                className="flex flex-col gap-3"
               >
                 <dt className="order-2 text-lg text-paper/80">{st.label}</dt>
                 <dd className="order-1">
-                  <GlyphText text={st.value} size="clamp(2.2rem, 4vw, 3.6rem)" className="text-lime" hoverColor="var(--color-paper)" decorative interactive />
+                  <GlyphText text={st.value} size="clamp(2rem, 3.1vw, 2.9rem)" className="text-lime" hoverColor="var(--color-paper)" decorative interactive />
                   <span className="sr-only">{st.value}</span>
                 </dd>
-              </motion.div>
+              </div>
             ))}
           </dl>
         </section>
@@ -194,11 +169,7 @@ export default function Sprint() {
             title="A website is not a presence"
             aside={<p>Most founders confuse having a website with having a presence. These are the three places the gap shows.</p>}
           >
-            <div className="grid gap-4 md:grid-cols-3">
-              {SPRINT_GAPS.map((g, i) => (
-                <ValueTile key={g.title} value={g} index={i} />
-              ))}
-            </div>
+            <PointRows points={SPRINT_GAPS} />
           </Chapter>
 
           <Chapter
@@ -207,20 +178,16 @@ export default function Sprint() {
             aside={<p>Five pieces, built to work together, so the page, the brand and your launch posts look like one product.</p>}
           >
             <ul>
-              {SPRINT_INCLUDED.map((s, i) => (
-                <ServiceRow key={s.title} service={s} index={i} />
+              {SPRINT_INCLUDED.map((s) => (
+                <ServiceRow key={s.title} service={s} />
               ))}
             </ul>
 
-            <motion.div
-              className="mt-10 grid gap-8 rounded-tile border border-ink-3 bg-ink-2 p-7 sm:p-10 lg:grid-cols-[1fr_1.6fr] lg:gap-16"
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-8% 0px' }}
-              transition={{ duration: 0.8, ease: EASE }}
+            <div
+              className="mt-20 grid gap-8 lg:grid-cols-[1fr_1.6fr] lg:gap-16"
             >
               <div>
-                <h3 className="mb-3 font-display text-2xl font-bold uppercase tracking-tight">Add-ons</h3>
+                <h3 className="mb-3 font-display text-2xl font-bold tracking-tight">Add-ons</h3>
                 <p className="max-w-sm leading-relaxed text-mute">Need more than the sprint covers? Add it at a fixed price.</p>
               </div>
               <dl>
@@ -231,7 +198,7 @@ export default function Sprint() {
                   </div>
                 ))}
               </dl>
-            </motion.div>
+            </div>
           </Chapter>
 
           <Chapter
@@ -239,36 +206,17 @@ export default function Sprint() {
             title="Seven days, no endless calls"
             aside={<p>Everything runs async. You fill in one brief, review on two set days, and launch on day seven.</p>}
           >
-            <ol className="grid gap-px overflow-hidden rounded-tile border border-ink-3 bg-ink-3 sm:grid-cols-2 lg:grid-cols-3">
-              {SPRINT_STEPS.map((s, i) => {
-                const last = i === SPRINT_STEPS.length - 1;
-                return (
-                  <motion.li
-                    key={s.day}
-                    className={`flex flex-col gap-6 p-8 sm:p-10 ${last ? 'bg-lime text-ink' : 'bg-ink'}`}
-                    initial={{ opacity: 0, y: 24 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.6, ease: EASE, delay: (i % 3) * 0.08 }}
-                  >
-                    <GlyphText
-                      text={s.day}
-                      size="clamp(1.4rem, 2.2vw, 2rem)"
-                      className={last ? 'text-ink' : 'text-lime'}
-                      hoverColor={last ? 'currentColor' : 'var(--color-paper)'}
-                      decorative
-                      interactive
-                    />
-                    <div>
-                      <h3 className="mb-3 font-display text-2xl font-bold uppercase tracking-tight">
-                        <span className="sr-only">{s.day.replace('DAY', 'Day').replace('-', ' to ')}: </span>
-                        {s.title}
-                      </h3>
-                      <p className={`leading-relaxed ${last ? 'text-ink/75' : 'text-mute'}`}>{s.copy}</p>
-                    </div>
-                  </motion.li>
-                );
-              })}
+            <ol>
+              {SPRINT_STEPS.map((s) => (
+                <li key={s.day} className="grid gap-x-10 gap-y-3 border-t border-ink-3 py-7 last:border-b md:grid-cols-[minmax(12rem,1fr)_1fr_1.4fr] md:items-center">
+                  <GlyphText text={s.day} size="clamp(1.5rem, 2.4vw, 2.2rem)" className="text-lime" hoverColor="var(--color-paper)" decorative interactive />
+                  <h3 className="font-display text-[clamp(1.4rem,2.4vw,2.1rem)] font-bold leading-none tracking-tight">
+                    <span className="sr-only">{s.day.replace('DAY', 'Day').replace('-', ' to ')}: </span>
+                    {s.title}
+                  </h3>
+                  <p className="text-lg leading-relaxed text-mute">{s.copy}</p>
+                </li>
+              ))}
             </ol>
           </Chapter>
 
@@ -287,28 +235,24 @@ export default function Sprint() {
             }
           >
             <div className="grid gap-4 lg:grid-cols-[1.25fr_1fr]">
-              <motion.div
+              <div
                 className="flex flex-col gap-8 rounded-tile bg-lime p-8 text-ink sm:p-12"
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-8% 0px' }}
-                transition={{ duration: 0.8, ease: EASE }}
               >
                 <div className="flex items-center justify-between gap-4">
                   <span className="label font-bold">{founding ? 'Founding price' : 'Launch Sprint'}</span>
-                  {founding && <span className="note text-ink/60">( {SPRINT.foundingSpots} {SPRINT.foundingSpots === 1 ? 'spot' : 'spots'} left )</span>}
+                  {founding && <span className="text-ink/70">{SPRINT.foundingSpots} {SPRINT.foundingSpots === 1 ? 'spot' : 'spots'} left</span>}
                 </div>
                 <div className="flex flex-wrap items-end gap-x-6 gap-y-3">
                   {/* The glyph typeface has no "$", so the big figure reads "750 USD" */}
                   <GlyphText text={`${price} USD`} size="clamp(2.6rem, 6.5vw, 5.5rem)" hoverColor="currentColor" decorative interactive />
                   <span className="sr-only">{usd(price)}</span>
-                  {founding && <span className="note pb-2 text-ink/60">then {usd(SPRINT.regularPrice)}</span>}
+                  {founding && <span className="pb-2 text-lg text-ink/70">then {usd(SPRINT.regularPrice)}</span>}
                 </div>
                 <ul className="flex flex-col gap-3">
                   {SPRINT_PRICE_POINTS.map((p) => (
                     <li key={p} className="flex items-start gap-3 text-lg leading-snug">
                       <span className="mt-1">
-                        <StaticGlyph shape="sparkle" size={18} />
+                        <StaticGlyph shape="check" size={18} />
                       </span>
                       {p}
                     </li>
@@ -320,34 +264,24 @@ export default function Sprint() {
                     onClick={jump(BRIEF_ID)}
                     data-umami-event="Sprint CTA"
                     data-umami-event-from="price"
-                    onPointerEnter={() => setPriceHover(true)}
-                    onPointerLeave={() => setPriceHover(false)}
-                    className="flex items-center gap-4 rounded-full bg-ink py-3 pl-8 pr-3 text-lime"
+                    className="block label rounded-full bg-ink px-8 py-5 text-[1.05rem] font-bold text-lime transition-opacity hover:opacity-85"
                   >
-                    <span className="label text-[0.8rem] font-bold">{cta}</span>
-                    <span className="grid h-11 w-11 place-items-center rounded-full bg-lime text-ink">
-                      <Glyph shapes={['arrow', 'sparkle']} active={priceHover ? 1 : 0} size={18} radius={0.5} />
-                    </span>
+                    {cta}
                   </a>
                 </Magnetic>
-              </motion.div>
+              </div>
 
-              <div className="grid gap-4">
+              <div className="flex flex-col gap-12 lg:pl-12">
                 {(
                   [
-                    ['A good fit if you', SPRINT_FIT.yes, 'plus'],
+                    ['A good fit if you', SPRINT_FIT.yes, 'check'],
                     ['Not the right fit if you', SPRINT_FIT.no, 'close'],
                   ] as const
                 ).map(([heading, items, icon], i) => (
-                  <motion.div
+                  <div
                     key={heading}
-                    className="rounded-tile border border-ink-3 bg-ink-2 p-7 sm:p-10"
-                    initial={{ opacity: 0, y: 40 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: '-8% 0px' }}
-                    transition={{ duration: 0.8, ease: EASE, delay: 0.08 + i * 0.08 }}
                   >
-                    <h3 className={`label mb-6 ${i === 0 ? 'text-lime' : 'text-mute'}`}>{heading}</h3>
+                    <h3 className="mb-6 font-display text-2xl font-bold tracking-tight">{heading}</h3>
                     <ul className="flex flex-col gap-4">
                       {items.map((item) => (
                         <li key={item} className="flex items-start gap-3 leading-relaxed text-paper/85">
@@ -358,7 +292,7 @@ export default function Sprint() {
                         </li>
                       ))}
                     </ul>
-                  </motion.div>
+                  </div>
                 ))}
               </div>
             </div>
@@ -368,10 +302,10 @@ export default function Sprint() {
             <div className="mx-auto max-w-4xl">
               {SPRINT_FAQ.map((f) => (
                 <details key={f.q} className="group border-t border-ink-3 last:border-b">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 font-display text-[clamp(1.15rem,2vw,1.6rem)] font-bold uppercase leading-tight tracking-tight transition-colors hover:text-lime [&::-webkit-details-marker]:hidden">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 font-display text-[clamp(1.15rem,2vw,1.6rem)] font-bold leading-tight tracking-tight transition-colors hover:text-lime [&::-webkit-details-marker]:hidden">
                     {f.q}
-                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-lime/40 text-lime transition-transform duration-300 ease-glyph group-open:rotate-45">
-                      <StaticGlyph shape="plus" size={14} radius={0.5} />
+                    <span className="shrink-0 text-lime transition-transform duration-300 ease-glyph group-open:rotate-45">
+                      <StaticGlyph shape="plus" size={18} radius={0.5} />
                     </span>
                   </summary>
                   <p className="max-w-2xl pb-8 text-lg leading-relaxed text-mute">{f.a}</p>
@@ -386,22 +320,11 @@ export default function Sprint() {
         {/* The brief: same lime section and form as the homepage contact */}
         <section id={BRIEF_ID} className="relative overflow-hidden bg-lime px-5 py-24 text-ink sm:px-8 sm:py-32">
           <div className="mx-auto max-w-[1440px]">
-            <div className="mb-6 flex items-center justify-between">
-              <span className="label font-bold">( Start your sprint )</span>
-              {founding && <span className="note text-ink/60">( {SPRINT.foundingSpots} founding {SPRINT.foundingSpots === 1 ? 'spot' : 'spots'} left )</span>}
-            </div>
-
             <div className="mb-16 flex items-end justify-between gap-6 sm:mb-24">
               <GlyphText as="h2" text={'SEND YOUR\nBRIEF'} size="min(9.5vw, 9rem)" interactive hoverColor="currentColor" />
-              <motion.div
-                className="hidden lg:block"
-                initial={{ rotate: -90, scale: 0.5, opacity: 0 }}
-                whileInView={{ rotate: 0, scale: 1, opacity: 1 }}
-                viewport={{ once: true }}
-                transition={{ type: 'spring', stiffness: 80, damping: 12, delay: 0.4 }}
-              >
-                <Glyph shapes={['bolt', 'smiley', 'sparkle']} size="min(18vw, 16rem)" interval={2200} />
-              </motion.div>
+              <div className="hidden lg:block">
+                <Glyph shapes={['bolt', 'smiley', 'heart']} size="min(18vw, 16rem)" interval={2200} />
+              </div>
             </div>
 
             <div className="grid gap-16 lg:grid-cols-[1fr_1.2fr] lg:gap-24">
@@ -410,11 +333,10 @@ export default function Sprint() {
                   Tell us about your product. We&apos;ll reply by email to confirm the scope and your start date before any
                   payment.
                 </p>
-                <div className="flex flex-col gap-4 rounded-tile border border-ink/20 p-6">
-                  <span className="label font-bold">Not sure it&apos;s the right fit?</span>
+                <div className="flex flex-col gap-4">
+                  <h3 className="font-display text-xl font-bold">Not sure it&apos;s the right fit?</h3>
                   <p className="max-w-md leading-relaxed text-ink/75">
-                    Book a free 30-minute strategy session and we&apos;ll look at your product and your page together, no
-                    strings attached.
+                    Book a free 30-minute strategy session and we&apos;ll look at your product and your page together.
                   </p>
                   <a
                     href={BOOKING_URL}
@@ -424,7 +346,7 @@ export default function Sprint() {
                     rel="noopener noreferrer"
                     className="label w-fit rounded-full bg-ink px-6 py-3.5 font-bold text-lime transition-opacity hover:opacity-85"
                   >
-                    Book a call ↗
+                    Book a call
                   </a>
                 </div>
               </div>

@@ -41,7 +41,6 @@ const chipClass =
 export default function BriefForm({ variant = 'project' }: { variant?: 'project' | 'sprint' }) {
   const sprint = variant === 'sprint';
   const [status, setStatus] = useState<Status>('idle');
-  const [submitHover, setSubmitHover] = useState(false);
 
   const [problem, setProblem] = useState('');
   const [captcha, setCaptcha] = useState('');
@@ -194,14 +193,9 @@ export default function BriefForm({ variant = 'project' }: { variant?: 'project'
           <button
             type="submit"
             disabled={status === 'submitting'}
-            onPointerEnter={() => setSubmitHover(true)}
-            onPointerLeave={() => setSubmitHover(false)}
-            className="flex items-center gap-4 rounded-full bg-ink py-3 pl-8 pr-3 text-lime disabled:opacity-60"
+            className="label rounded-full bg-ink px-8 py-5 text-[1.05rem] font-bold text-lime transition-opacity hover:opacity-85 disabled:opacity-60"
           >
-            <span className="label text-[0.8rem] font-bold">{status === 'submitting' ? 'Sending…' : 'Send brief'}</span>
-            <span className="grid h-11 w-11 place-items-center rounded-full bg-lime text-ink">
-              <Glyph shapes={['arrowRight', 'sparkle']} active={submitHover || status === 'submitting' ? 1 : 0} size={18} radius={0.5} />
-            </span>
+            {status === 'submitting' ? 'Sending…' : 'Send brief'}
           </button>
         </Magnetic>
 
@@ -217,7 +211,7 @@ export default function BriefForm({ variant = 'project' }: { variant?: 'project'
               transition={{ duration: 0.4, ease: EASE }}
             >
               <Glyph shapes={['smiley']} size={28} />
-              {sprint ? 'Brief received — we’ll confirm your scope and start date by email.' : 'Brief received — we’ll be in touch.'}
+              {sprint ? 'Brief received. We’ll confirm your scope and start date by email.' : 'Brief received. We’ll be in touch.'}
             </motion.p>
           )}
           {status === 'invalid' && (

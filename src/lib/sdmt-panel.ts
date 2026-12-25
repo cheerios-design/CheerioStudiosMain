@@ -25,7 +25,7 @@ export type Beat = {
   body: string;
 };
 
-export type Chapter = { num: string; title: string; beats: Beat[] };
+export type Chapter = { title: string; beats: Beat[] };
 
 const S = '/assets/projects/sdmt-panel';
 
@@ -46,14 +46,12 @@ export const SCREENS = {
 
 export const INTRO = {
   title: 'INSIDE\nTHE PANEL',
-  kicker: 'SDMT · Management panel walkthrough',
   lede: 'The public site is what students see. Behind it runs the panel the whole club works from: events and tickets, money, people and permissions. Follow one film night from the first draft to the door.',
-  note: 'Every name, number and account in these screens is fictional demo data. The interface is the real panel, in its original Turkish.',
+  note: 'Every name, number and account in these screens is fictional demo data. The interface is the live panel, in its original Turkish.',
 };
 
 export const CHAPTERS: Chapter[] = [
   {
-    num: '01',
     title: 'Life in the group chat',
     beats: [
       {
@@ -64,7 +62,6 @@ export const CHAPTERS: Chapter[] = [
     ],
   },
   {
-    num: '02',
     title: 'The overview',
     beats: [
       {
@@ -82,7 +79,6 @@ export const CHAPTERS: Chapter[] = [
     ],
   },
   {
-    num: '03',
     title: 'Publishing an event',
     beats: [
       {
@@ -101,7 +97,6 @@ export const CHAPTERS: Chapter[] = [
     ],
   },
   {
-    num: '04',
     title: 'From sign-up to the door',
     beats: [
       {
@@ -140,7 +135,6 @@ export const CHAPTERS: Chapter[] = [
     ],
   },
   {
-    num: '05',
     title: 'The cash ledger',
     beats: [
       {
@@ -166,7 +160,6 @@ export const CHAPTERS: Chapter[] = [
     ],
   },
   {
-    num: '06',
     title: 'People and work',
     beats: [
       {
@@ -198,7 +191,6 @@ export const CHAPTERS: Chapter[] = [
     ],
   },
   {
-    num: '07',
     title: 'Built to be trusted',
     beats: [
       {
@@ -224,7 +216,6 @@ export const CHAPTERS: Chapter[] = [
     ],
   },
   {
-    num: '08',
     title: 'The films',
     beats: [
       {

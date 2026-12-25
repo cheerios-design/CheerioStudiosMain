@@ -18,10 +18,10 @@ export default function Marquee() {
         <div className="marquee-track flex w-max items-center" style={{ ['--marquee-duration' as string]: '36s' }}>
           {[...items, ...items].map((item, i) => (
             <span key={i} className="flex items-center">
-              <span className="whitespace-nowrap px-8 font-display text-2xl font-bold uppercase tracking-tight sm:text-4xl">
+              <span className="whitespace-nowrap px-8 font-display text-2xl font-bold tracking-tight sm:text-4xl">
                 {item}
               </span>
-              <StaticGlyph shape={i % 2 ? 'sparkle' : 'flower'} size={28} />
+              <StaticGlyph shape={i % 2 ? 'smiley' : 'flower'} size={28} />
             </span>
           ))}
         </div>

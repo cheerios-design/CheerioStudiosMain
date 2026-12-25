@@ -7,11 +7,10 @@ export default function Testimonials() {
   return (
     <section id="testimonials" aria-labelledby="testimonials-h" className="bg-ink px-5 py-24 sm:px-8 sm:py-32">
       <div className="mx-auto max-w-[1440px]">
-        <div className="mb-10 flex items-center justify-between gap-4">
-          <h2 id="testimonials-h" className="label text-lime">( Kind words ) — From our clients</h2>
-          <span className="note text-mute">( {String(TESTIMONIALS.length).padStart(2, '0')} )</span>
-        </div>
-        <div className="grid gap-6 lg:grid-cols-2 [&>*:only-child]:lg:col-span-2">
+        <h2 id="testimonials-h" className="mb-12 font-display text-[clamp(2rem,4vw,3.6rem)] font-bold leading-none tracking-tight">
+          What clients say about working with us
+        </h2>
+        <div className="grid gap-14 lg:grid-cols-2 lg:gap-20 [&>*:only-child]:lg:col-span-2">
           {TESTIMONIALS.map((t) => (
             <TestimonialCard key={t.author} testimonial={t} />
           ))}

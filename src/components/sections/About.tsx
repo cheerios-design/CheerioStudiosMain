@@ -1,106 +1,55 @@
 'use client';
 
-import { useRef, useState } from 'react';
-import { motion, useScroll, useTransform, type MotionValue } from 'framer-motion';
+import { useRef } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import Glyph from '../glyph/Glyph';
-import GlyphText from '../glyph/GlyphText';
 import PixelBand from './PixelBand';
-import type { IconName } from '@/lib/glyph/icons';
-
-const EASE = [0.22, 1, 0.36, 1] as const;
+import SectionHeader from './SectionHeader';
 
 const MANIFESTO =
-  'We design the *brand,* build the *website* and set up the *tools* your team runs it with, so one studio answers for all of it.';
+  'We design the brand, build the website and set up the tools your team runs it with, so one studio answers for all of it.';
 
-const VALUES: { title: string; copy: string; icons: [IconName, IconName] }[] = [
-  { title: 'Intentional', copy: 'Every decision has a reason you can point to. Nothing is there just to fill space.', icons: ['target', 'sparkle'] },
-  { title: 'Systems first', copy: 'You get the guide, tokens and templates behind the work, so new pages match without us.', icons: ['grid', 'plus'] },
-  { title: 'Built to measure', copy: 'We agree what success looks like up front and report against it: orders, sign-ups, enquiries.', icons: ['bolt', 'x'] },
-  { title: 'After launch', copy: 'Maintenance and support stay with the team that built it, not a hand-off.', icons: ['heart', 'smiley'] },
+const VALUES = [
+  { title: 'Intentional', copy: 'Every decision has a reason you can point to. Nothing is there just to fill space.' },
+  { title: 'Systems first', copy: 'You get the guide, tokens and templates behind the work, so new pages match without us.' },
+  { title: 'Built to measure', copy: 'We agree what success looks like up front and report against it: orders, sign-ups, enquiries.' },
+  { title: 'After launch', copy: 'Maintenance and support stay with the team that built it, not a hand-off.' },
 ];
 
-function Word({ word, progress, range }: { word: string; progress: MotionValue<number>; range: [number, number] }) {
-  const opacity = useTransform(progress, range, [0.14, 1]);
-  const y = useTransform(progress, range, [8, 0]);
-  const accent = word.startsWith('*');
-  const text = word.replace(/\*/g, '');
-
+/** Plain rows: a statement on the left, what it means on the right. Also used on /sprint. */
+export function PointRows({ points }: { points: { title: string; copy: string }[] }) {
   return (
-    <motion.span style={{ opacity, y }} className={`mr-[0.25em] inline-block ${accent ? 'text-lime' : ''}`}>
-      {text}
-    </motion.span>
-  );
-}
-
-/** Tile with a morphing glyph, a title and a line of copy. Also used on /sprint. */
-export function ValueTile({ value, index }: { value: { title: string; copy: string; icons: [IconName, IconName] }; index: number }) {
-  const [hovered, setHovered] = useState(false);
-  return (
-    <motion.div
-      className="group relative flex flex-col gap-10 rounded-tile border border-ink-3 bg-ink-2 p-7 transition-colors duration-300 hover:border-lime/60"
-      initial={{ opacity: 0, y: 40, rotate: index % 2 ? 2 : -2 }}
-      whileInView={{ opacity: 1, y: 0, rotate: 0 }}
-      whileHover={{ y: -8 }}
-      viewport={{ once: true, margin: '-8% 0px' }}
-      transition={{ duration: 0.7, ease: EASE, delay: index * 0.08 }}
-      onHoverStart={() => setHovered(true)}
-      onHoverEnd={() => setHovered(false)}
-    >
-      <div className="flex items-start justify-between">
-        <span className="grid h-16 w-16 place-items-center rounded-chip bg-lime text-ink">
-          <Glyph shapes={value.icons} active={hovered ? 1 : 0} size={34} delay={0.2 + index * 0.1} />
-        </span>
-        <span className="label text-mute">0{index + 1}</span>
-      </div>
-      <div>
-        <h3 className="mb-3 font-display text-2xl font-bold uppercase tracking-tight">{value.title}</h3>
-        <p className="leading-relaxed text-mute">{value.copy}</p>
-      </div>
-    </motion.div>
+    <dl>
+      {points.map((v) => (
+        <div key={v.title} className="grid gap-x-16 gap-y-3 border-t border-ink-3 py-8 last:border-b md:grid-cols-[1.2fr_1fr] md:items-baseline md:py-10">
+          <dt className="font-display text-[clamp(1.5rem,2.8vw,2.5rem)] font-bold leading-[1.05] tracking-tight text-balance">{v.title}</dt>
+          <dd className="max-w-xl text-lg leading-relaxed text-mute">{v.copy}</dd>
+        </div>
+      ))}
+    </dl>
   );
 }
 
 export default function About() {
   const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] });
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
   const glyphRotate = useTransform(scrollYProgress, [0, 1], [-30, 60]);
-  const words = MANIFESTO.split(' ');
 
   return (
     <section id="about" className="relative bg-ink">
-      {/* Sticky manifesto — words light up as you scroll */}
-      <div ref={ref} className="relative h-[240vh]">
-        <div className="sticky top-0 flex h-svh flex-col justify-center px-5 sm:px-8">
-          {/* Only the oversized background glyph is clipped — never the text */}
-          <div className="pointer-events-none absolute inset-0 overflow-hidden">
-            <motion.div
-              className="absolute -right-[10vw] top-1/2 -translate-y-1/2 text-ink-3"
-              style={{ rotate: glyphRotate }}
-            >
-              <Glyph shapes={['flower', 'sparkle', 'diamond']} size="min(70vw, 80svh)" interval={4000} />
-            </motion.div>
-          </div>
+      <div ref={ref} className="relative overflow-hidden px-5 py-28 sm:px-8 sm:py-36">
+        <motion.div className="pointer-events-none absolute -right-[10vw] top-1/2 -translate-y-1/2 text-ink-3" style={{ rotate: glyphRotate }}>
+          <Glyph shapes={['flower', 'smiley', 'diamond']} size="min(70vw, 80svh)" interval={4000} />
+        </motion.div>
 
-          <div className="relative mx-auto w-full max-w-[1440px]">
-            {/* Same pattern as SectionHeader, compact so the manifesto fits the pinned screen */}
-            <span className="label mb-4 block text-lime">( 04 )</span>
-            <GlyphText as="h2" text="ABOUT" size="clamp(2rem, 4vw, 3.4rem)" interactive className="mb-10 text-paper" />
-            <p className="max-w-[20ch] font-display text-[clamp(1.7rem,min(5.4vw,6.2svh),5.5rem)] font-bold uppercase leading-[1.02] tracking-tight sm:max-w-[26ch]">
-              {words.map((w, i) => {
-                const start = (i / words.length) * 0.85;
-                return <Word key={i} word={w} progress={scrollYProgress} range={[start, start + 0.12]} />;
-              })}
-            </p>
-          </div>
+        <div className="relative mx-auto w-full max-w-[1440px]">
+          <SectionHeader title="ABOUT" />
+          <p className="max-w-[24ch] font-display text-[clamp(1.9rem,5vw,5rem)] font-bold leading-[1.02] tracking-tight text-balance">{MANIFESTO}</p>
         </div>
       </div>
 
-      <div className="mx-auto max-w-[1440px] px-5 pb-20 sm:px-8">
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {VALUES.map((v, i) => (
-            <ValueTile key={v.title} value={v} index={i} />
-          ))}
-        </div>
+      <div className="mx-auto max-w-[1440px] px-5 pb-28 sm:px-8">
+        <PointRows points={VALUES} />
       </div>
 
       <PixelBand />

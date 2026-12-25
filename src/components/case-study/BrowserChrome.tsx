@@ -7,7 +7,7 @@ export default function BrowserChrome({ host, path, children }: { host: string; 
           <span key={i} className="h-2.5 w-2.5 rounded-full bg-ink-3" />
         ))}
       </span>
-      <span className="note min-w-0 flex-1 truncate text-mute">
+      <span className="min-w-0 flex-1 truncate text-mute">
         {host}
         {path !== undefined && '/'}
         {path && <span className="text-paper">{path}</span>}

@@ -20,7 +20,16 @@
 @theme inline {
   --font-sans: var(--font-inter), system-ui, sans-serif;
   --font-display: var(--font-grotesk), system-ui, sans-serif;
-  --font-serif: var(--font-instrument), Georgia, serif;
+}
+
+/* Inside .strip-page (case studies), pages run sideways on roomy desktops with a mouse or trackpad.
+   Keep in step with STRIP_QUERY in components/case-study/Strip.tsx. */
+@custom-variant strip {
+  @media screen and (min-width: 1024px) and (min-height: 600px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    &:where(.strip-page, .strip-page *) {
+      @slot;
+    }
+  }
 }
 
 /* ─── Base ───────────────────────────────────────────────── */
@@ -90,30 +99,14 @@ html.lenis body {
 
 /* ─── Utilities ──────────────────────────────────────────── */
 
-/* Faint dot-matrix backdrop — echoes the glyph grid */
-.dot-grid {
-  background-image: radial-gradient(circle, rgb(239 242 232 / 0.07) 1.2px, transparent 1.6px);
-  background-size: 22px 22px;
-  background-position: center;
-}
-
-/* Small mono-ish uppercase label */
-.label {
-  font-family: var(--font-display);
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-/* Serif annotation, as in "( What we do )".
-   In the components layer so a size utility on the same element wins
-   (the footer tagline and testimonial quotes set their own, larger size). */
+/* Small interface text: buttons, form labels, captions, nav. Sentence case, never a kicker over a title.
+   In the components layer so a size or weight utility on the same element wins. */
 @layer components {
-  .note {
-    font-family: var(--font-serif);
-    font-size: clamp(0.95rem, 1.2vw, 1.15rem);
-    line-height: 1.1;
+  .label {
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 500;
+    line-height: 1.3;
   }
 }
 

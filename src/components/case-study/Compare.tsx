@@ -13,8 +13,8 @@ export default function Compare({ items, host, note }: { items: NonNullable<Proj
   const current = items[index];
 
   return (
-    <div className="mx-auto max-w-6xl">
-      <div role="tablist" aria-label="Pages to compare" className="mb-6 flex flex-wrap gap-2">
+    <div className="mx-auto max-w-6xl strip:mx-0 strip:w-[calc((100vh-24rem)*1.6)] strip:max-w-none strip:self-end">
+      <div role="tablist" aria-label="Pages to compare" className="mb-6 flex flex-wrap gap-x-8 gap-y-2 strip:mb-4">
         {items.map((c, i) => {
           const on = i === index;
           return (
@@ -24,31 +24,20 @@ export default function Compare({ items, host, note }: { items: NonNullable<Proj
               role="tab"
               aria-selected={on}
               onClick={() => setIndex(i)}
-              className={`label relative rounded-full border px-5 py-3 transition-colors duration-300 ${
-                on ? 'border-lime font-bold text-ink' : 'border-ink-3 text-mute hover:border-paper/40 hover:text-paper'
+              className={`label relative border-b-2 py-2 transition-colors duration-300 ${
+                on ? 'border-lime text-lime' : 'border-transparent text-mute hover:text-paper'
               }`}
             >
-              {on && (
-                <motion.span
-                  layoutId="compare-pill"
-                  className="absolute inset-0 rounded-full bg-lime"
-                  transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                />
-              )}
-              <span className="relative">{c.caption}</span>
+              {c.caption}
             </button>
           );
         })}
       </div>
 
-      <motion.div
+      <div
         role="tabpanel"
         aria-label={current.caption}
         className="overflow-hidden rounded-tile border border-ink-3 bg-ink-2"
-        initial={{ opacity: 0, y: 40 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: '-10% 0px' }}
-        transition={{ duration: 0.8, ease: EASE }}
       >
         <BrowserChrome host={host} path={current.path} />
         <div className="relative aspect-[1388/868]">
@@ -65,9 +54,9 @@ export default function Compare({ items, host, note }: { items: NonNullable<Proj
             </motion.div>
           </AnimatePresence>
         </div>
-      </motion.div>
+      </div>
 
-      {note && <p className="note mt-5 text-mute">{note}</p>}
+      {note && <p className="mt-5 text-mute strip:mt-4">{note}</p>}
     </div>
   );
 }

@@ -1,15 +1,12 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import GlyphText from '../glyph/GlyphText';
 import { useLenis } from '../SmoothScroll';
 import type { Project } from '@/lib/site';
 
-const two = (n: number) => String(n).padStart(2, '0');
-
 /**
- * The written story. On large screens a sticky column holds the current part's number
- * and an index of headings; the text scrolls past it and each part lights up in turn.
+ * The written story. On large screens a sticky index of headings marks the part being read;
+ * in the strip the parts stand side by side as columns.
  */
 export default function Story({ sections }: { sections: Project['sections'] }) {
   const [active, setActive] = useState(0);
@@ -32,42 +29,30 @@ export default function Story({ sections }: { sections: Project['sections'] }) {
   const go = (i: number) => {
     const el = refs.current[i];
     if (!el) return;
-    if (lenis) lenis.scrollTo(el, { offset: -window.innerHeight * 0.3, duration: 1.1 });
+    if (lenis) lenis.scrollTo(el, { offset: -window.innerHeight * 0.2, duration: 1.1 });
     else el.scrollIntoView({ block: 'center' });
   };
 
   return (
-    <div className="grid gap-x-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]">
-      {/* Sticky index (large screens) */}
-      <div className="hidden lg:block">
-        <div className="sticky top-[max(7rem,calc(50vh-14rem))] pb-[14vh]">
-          <div className="mb-10 flex items-end gap-4">
-            <GlyphText key={active} text={two(active + 1)} size="clamp(5rem, 9vw, 8.5rem)" className="text-lime" decorative />
-            <span className="note pb-1 tabular-nums text-mute">/ {two(sections.length)}</span>
-          </div>
-          <ol>
-            {sections.map((s, i) => {
-              const on = i === active;
-              return (
-                <li key={s.heading} className="border-t border-ink-3 last:border-b">
-                  <button
-                    type="button"
-                    onClick={() => go(i)}
-                    aria-current={on ? 'step' : undefined}
-                    className={`group flex w-full items-center gap-4 py-4 text-left transition-colors duration-300 ${on ? 'text-paper' : 'text-mute hover:text-paper'}`}
-                  >
-                    <span className={`block h-0.5 rounded-full bg-lime transition-all duration-500 ease-glyph ${on ? 'w-8' : 'w-0'}`} aria-hidden />
-                    <span className="label tabular-nums">{two(i + 1)}</span>
-                    <span className="font-display font-bold">{s.heading}</span>
-                  </button>
-                </li>
-              );
-            })}
-          </ol>
-        </div>
+    <div className="grid gap-x-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] strip:flex">
+      <div className="hidden lg:block strip:hidden">
+        <ol className="sticky top-28">
+          {sections.map((s, i) => (
+            <li key={s.heading}>
+              <button
+                type="button"
+                onClick={() => go(i)}
+                aria-current={i === active ? 'step' : undefined}
+                className={`py-2 text-left font-display text-lg font-medium transition-colors duration-300 ${i === active ? 'text-lime' : 'text-mute hover:text-paper'}`}
+              >
+                {s.heading}
+              </button>
+            </li>
+          ))}
+        </ol>
       </div>
 
-      <ol className="flex flex-col">
+      <ol className="flex flex-col gap-16 lg:gap-24 strip:flex-row strip:items-stretch strip:gap-[5vw]">
         {sections.map((s, i) => (
           <li
             key={s.heading}
@@ -75,17 +60,12 @@ export default function Story({ sections }: { sections: Project['sections'] }) {
               refs.current[i] = el;
             }}
             data-part={i}
-            className={`border-t border-ink-3 py-12 transition-opacity duration-500 first:border-t-0 first:pt-0 lg:border-t-0 lg:py-[11vh] lg:first:pt-[4vh] ${
-              i === active ? 'lg:opacity-100' : 'lg:opacity-35'
-            }`}
+            className="strip:flex strip:w-[clamp(26rem,32vw,36rem)] strip:shrink-0 strip:flex-col strip:py-2 strip:even:justify-end"
           >
-            <div className="mb-6 lg:hidden">
-              <GlyphText text={two(i + 1)} size="2.4rem" className="text-lime" decorative />
-            </div>
-            <h3 className="mb-6 font-display text-[clamp(1.7rem,3.2vw,2.8rem)] font-bold uppercase leading-none tracking-tight text-balance">
+            <h3 className="mb-6 font-display text-[clamp(1.7rem,3.2vw,2.8rem)] font-bold leading-[1.02] tracking-tight text-balance strip:mb-5 strip:text-[clamp(1.7rem,2.5vw,3rem)]">
               {s.heading}
             </h3>
-            <p className="max-w-2xl text-lg leading-[1.8] text-paper/80">{s.body}</p>
+            <p className="max-w-2xl text-lg leading-[1.8] text-paper/80 strip:text-[clamp(1rem,2.1vh,1.25rem)] strip:leading-[1.65]">{s.body}</p>
           </li>
         ))}
       </ol>

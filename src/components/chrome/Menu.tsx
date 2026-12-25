@@ -79,7 +79,7 @@ export default function Menu() {
             role="dialog"
             aria-modal="true"
             aria-label="Index"
-            className="dot-grid fixed inset-0 z-[90] flex flex-col bg-ink"
+            className="fixed inset-0 z-[90] flex flex-col bg-ink"
             data-lenis-prevent
             initial={{ clipPath: 'circle(0% at calc(100% - 52px) 52px)' }}
             animate={{ clipPath: 'circle(150% at calc(100% - 52px) 52px)' }}
@@ -87,7 +87,7 @@ export default function Menu() {
             transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
           >
             <div className="flex items-center justify-between px-5 pt-7 sm:px-8">
-              <span className="label text-mute">Cheerio Studios — Index</span>
+              <span className="label text-mute">Cheerio Studios</span>
             </div>
             <div className="flex flex-1 items-center justify-center overflow-y-auto px-4 py-10">
               <IndexNav onNavigate={close} delay={0.35} />
@@ -95,7 +95,7 @@ export default function Menu() {
             <div className="flex items-center justify-between px-5 pb-6 sm:px-8">
               {CONTACT_LINKS.slice(1).map((l) => (
                 <a key={l.name} href={l.url} target={l.url.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer" className="label text-paper transition-colors hover:text-lime">
-                  ( {l.name} )
+                  {l.name}
                 </a>
               ))}
             </div>

@@ -47,13 +47,13 @@ export default function ChapterRail({ chapters, wrapperId }: { chapters: Chapter
       {visible && (
         <motion.nav
           aria-label="Chapters"
-          className="group/rail fixed right-0 top-1/2 z-[70] hidden -translate-y-1/2 lg:block"
+          className="group/rail fixed right-0 top-1/2 z-[70] hidden -translate-y-1/2 lg:block strip:hidden"
           initial={{ opacity: 0, x: 16 }}
           animate={{ opacity: 1, x: 0 }}
           exit={{ opacity: 0, x: 16 }}
           transition={{ duration: 0.4 }}
         >
-          <ol className="flex flex-col items-end rounded-l-chip border border-r-0 border-ink-3 bg-ink/80 py-3 pl-4 pr-3 backdrop-blur-sm">
+          <ol className="flex flex-col items-end rounded-l-chip border border-r-0 border-ink-3 bg-ink py-3 pl-4 pr-3">
             {chapters.map((c, i) => {
               const on = i === active;
               return (
@@ -72,7 +72,7 @@ export default function ChapterRail({ chapters, wrapperId }: { chapters: Chapter
                         on ? 'text-lime' : 'text-mute hover:text-paper'
                       }`}
                     >
-                      {c.num} {c.label}
+                      {c.label}
                     </span>
                     <span
                       aria-hidden

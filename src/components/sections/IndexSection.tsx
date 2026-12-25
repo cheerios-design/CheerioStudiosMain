@@ -15,19 +15,18 @@ export default function IndexSection() {
   const scrollTo = useScrollTo();
 
   return (
-    <section id="index" className="dot-grid relative flex min-h-svh flex-col bg-ink">
+    <section id="index" className="relative flex min-h-svh flex-col bg-ink">
       <motion.header
         className="flex items-center justify-between px-5 pt-6 sm:px-8"
         initial={{ opacity: 0, y: -12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, ease: EASE }}
       >
-        <Link href="/" className="group flex items-center gap-3" aria-label="Cheerio Studios — home">
+        <Link href="/" className="group flex items-center gap-3" aria-label="Cheerio Studios, home">
           <CheerioLogo size={30} color={LIME} className="transition-transform duration-500 ease-glyph group-hover:rotate-180" />
           <span className="label text-paper">Cheerio Studios</span>
         </Link>
-        <span className="label hidden text-mute md:block">Digital creative studio</span>
-        <span className="note text-mute">( Index )</span>
+        <span className="label hidden text-mute sm:block">Digital creative studio</span>
       </motion.header>
 
       <div className="flex flex-1 items-center justify-center px-4 py-12">
@@ -41,7 +40,7 @@ export default function IndexSection() {
         transition={{ duration: 0.8, delay: 1.2 }}
       >
         <a href={CONTACT_LINKS[1].url} className="label justify-self-start text-paper transition-colors hover:text-lime">
-          ( Email )
+          Email
         </a>
         <button
           type="button"
@@ -59,7 +58,7 @@ export default function IndexSection() {
           rel="noopener noreferrer"
           className="label justify-self-end text-paper transition-colors hover:text-lime"
         >
-          ( Instagram )
+          Instagram
         </a>
       </motion.footer>
     </section>

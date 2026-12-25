@@ -71,6 +71,12 @@ function layout(text: string, radius: number, align: 'left' | 'center' | 'right'
   return { letters, width, height: y - leading };
 }
 
+/** Width over height of a title set in the glyph typeface, for sizing it by hand */
+export function glyphAspect(text: string, leading = 2) {
+  const { width, height } = layout(text, 0.5, 'left', 1, leading);
+  return (width + 0.1) / (height + 0.1);
+}
+
 interface GlyphTextProps {
   text: string;
   as?: React.ElementType;

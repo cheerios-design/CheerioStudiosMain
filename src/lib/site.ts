@@ -45,11 +45,11 @@ export const SERVICES: { title: string; copy: string; icons: [IconName, IconName
   {
     title: 'Brand Identity',
     copy: 'Identity systems that stay consistent on every platform, from the logo down to the last social tile.',
-    icons: ['eye', 'sparkle'],
+    icons: ['eye', 'smiley'],
   },
   {
     title: 'Web Design & Development',
-    copy: 'Fast, responsive websites built on modern tech — designed to convert and built to scale.',
+    copy: 'Fast, responsive websites built on modern tech, designed to convert and ready to grow.',
     icons: ['browser', 'arrowRight'],
   },
   {
@@ -69,7 +69,7 @@ export const SERVICES: { title: string; copy: string; icons: [IconName, IconName
   },
   {
     title: 'Maintenance & Support',
-    copy: 'Ongoing care that keeps everything running long after launch day. Here for the long haul.',
+    copy: 'Ongoing care that keeps everything running long after launch day.',
     icons: ['bolt', 'heart'],
   },
   {
@@ -114,7 +114,6 @@ export const TESTIMONIALS: Testimonial[] = [
 
 export type Project = {
   slug: string;
-  num: string;
   title: string;
   /** Title for the glyph typeface — line breaks where the big type should wrap */
   glyphTitle: string;
@@ -123,7 +122,6 @@ export type Project = {
   subtitle: string;
   summary: string;
   link: string;
-  icon: IconName;
   deliverables: string[];
   /** Client logo on its own brand background: homepage logo wall and case study overview. Without one, the client name is set in type. */
   logo?: { src: string; alt: string; bg: string; width: number; height: number };
@@ -150,20 +148,18 @@ export type Project = {
 export const PROJECTS: Project[] = [
   {
     slug: 'archovia',
-    num: '01',
     title: 'Archovia',
     glyphTitle: 'ARCHOVIA',
     client: 'Archovia',
     role: 'Brand & Web Designer, Developer',
     subtitle: 'Brand Identity & Editorial Website for an Architecture Studio',
     summary:
-      'A complete identity and a brutalist, editorial website for an architecture and interior design studio — an isometric mark, a drafting-inspired visual language and a fast, scroll-driven site.',
+      'A complete identity and a brutalist, editorial website for an architecture and interior design studio: an isometric mark, a drafting-inspired visual language and a fast, scroll-driven site.',
     link: 'https://cheerios-design.github.io/archovia-website/',
-    icon: 'steps',
     logo: {
       src: '/assets/projects/archovia-lockup.webp',
       alt: 'Archovia logo',
-      bg: '#0E0D0C',
+      bg: '#6E1A27',
       width: 1200,
       height: 1119,
     },
@@ -200,21 +196,21 @@ export const PROJECTS: Project[] = [
           width: 1400,
           height: 1000,
           alt: 'Brand guide sheet A-102: the Archovia mark drawn on an isometric 30° grid with its modules, bar and gap units, clear space and minimum sizes',
-          caption: 'A-102 · Construction',
+          caption: 'Construction, sheet A-102',
         },
         {
           src: '/assets/projects/archovia-sheet-colour.webp',
           width: 1400,
           height: 1100,
           alt: 'Brand guide sheet A-201: the nine-colour palette of ink, paper, concrete greys and oxblood, with area proportions and contrast ratings',
-          caption: 'A-201 · Colour',
+          caption: 'Colour, sheet A-201',
         },
         {
           src: '/assets/projects/archovia-sheet-applications.webp',
           width: 1400,
           height: 1100,
           alt: 'Brand guide sheet A-701: the identity applied to the website, a business card, letterhead, social post, story and an oxblood studio plaque',
-          caption: 'A-701 · Applications',
+          caption: 'Applications, sheet A-701',
         },
       ],
     },
@@ -243,7 +239,6 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: 'rising-generation',
-    num: '02',
     title: 'Rising Generation',
     glyphTitle: 'RISING\nGENERATION',
     client: 'Rising Gen Europe',
@@ -252,7 +247,13 @@ export const PROJECTS: Project[] = [
     summary:
       'Member interviews, social campaigns and newsletters built around the people in the network, plus templates so regional leaders across Europe could post in the same voice.',
     link: 'https://www.instagram.com/risinggeneurope/',
-    icon: 'flower',
+    logo: {
+      src: '/assets/projects/rising-gen-mark.svg',
+      alt: 'RisingGen logo',
+      bg: '#FFFFFF',
+      width: 1000,
+      height: 1000,
+    },
     deliverables: [
       'Student & Mentor Interviews',
       'Social Media Campaigns',
@@ -276,7 +277,6 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: 'baibu-cinema',
-    num: '03',
     title: 'SDMT Cinema & Digital Media Society',
     glyphTitle: 'SDMT CINEMA\n& DIGITAL MEDIA',
     client: 'BAIBÜ Cinema & Digital Media Society',
@@ -285,7 +285,6 @@ export const PROJECTS: Project[] = [
     summary:
       'An identity, a public site and the management panel the club runs on: events and door check-in, a cash ledger, applications, films and the team behind one sign-in.',
     link: 'https://baibusdmt.vercel.app/',
-    icon: 'eye',
     logo: {
       src: '/assets/projects/sdmt-lockup.webp',
       alt: 'SDMT logo',
@@ -325,28 +324,28 @@ export const PROJECTS: Project[] = [
           width: 1400,
           height: 1000,
           alt: 'Brand guide sheet S-101: the SDMT badge explained as a ring of type, a seven-blade iris and an eye, with lockup, wordmark and app icon variants',
-          caption: 'S-101 · The mark & lockups',
+          caption: 'The mark and lockups, sheet S-101',
         },
         {
           src: '/assets/projects/sdmt-sheet-colour.webp',
           width: 1400,
           height: 1100,
           alt: 'Brand guide sheet S-201: the nine-colour palette of ink, screen white, periwinkle and dusk indigo, with proportions, contrast ratings and band order',
-          caption: 'S-201 · Colour',
+          caption: 'Colour, sheet S-201',
         },
         {
           src: '/assets/projects/sdmt-sheet-applications.webp',
           width: 1400,
           height: 1100,
           alt: 'Brand guide sheet S-701: the identity applied to the website, a lanyard badge, social post, story, reels cover and event ticket',
-          caption: 'S-701 · Applications',
+          caption: 'Applications, sheet S-701',
         },
       ],
     },
     walkthrough: {
       href: '/pages/baibu-cinema/panel/',
       title: 'Inside the panel',
-      blurb: 'Follow one film night through the management panel, from the first draft to the QR scan at the door, on the real interface with demo data.',
+      blurb: 'Follow one film night through the management panel, from the first draft to the QR scan at the door, on the club’s own interface with demo data.',
       image: {
         src: '/assets/projects/sdmt-panel/dashboard.webp',
         alt: 'The SDMT panel overview with cash balance, payments waiting, new applications and the next event',
@@ -385,7 +384,6 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: 'key-leaves',
-    num: '04',
     title: 'Key Leaves',
     glyphTitle: 'KEY LEAVES',
     client: 'Key Leaves',
@@ -394,7 +392,6 @@ export const PROJECTS: Project[] = [
     summary:
       'A rebuilt Shopify storefront and email program for a saxophone and woodwind care brand: shop by instrument or by problem, clearer product pages and ten automated Klaviyo flows. In the first 92 days, sales rose 21% and orders 24%.',
     link: 'https://keyleaves.com/',
-    icon: 'bolt',
     logo: {
       src: '/assets/projects/key-leaves/logo.webp',
       alt: 'Key Leaves logo',
@@ -446,7 +443,7 @@ export const PROJECTS: Project[] = [
     sections: [
       {
         heading: 'The Brief',
-        body: 'Key Leaves makes saxophone and woodwind care products, from key props and the RULON thumb rest to the Barinana bari sax cleaner, for players from first-year students to touring professionals. On 28 July 2026 Cheerio Studios took over the Shopify storefront and the email program, with one job: help each player find the right gear for their instrument and their problem and make email a real sales channel.',
+        body: 'Key Leaves makes saxophone and woodwind care products, from key props and the RULON thumb rest to the Barinana bari sax cleaner, for players from first-year students to touring professionals. On 28 July 2026 Cheerio Studios took over the Shopify storefront and the email program, with one job: help each player find the right gear for their instrument and their problem and turn email into a sales channel.',
       },
       {
         heading: 'The Storefront',

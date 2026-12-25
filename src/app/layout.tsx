@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import Script from 'next/script';
-import { Inter, Space_Grotesk, Instrument_Serif } from 'next/font/google';
+import { Inter, Space_Grotesk } from 'next/font/google';
 import './globals.css';
 import SmoothScroll from '@/components/SmoothScroll';
 import GlyphCursor from '@/components/chrome/GlyphCursor';
@@ -9,12 +9,6 @@ import { CONTACT_LINKS, EMAIL, SERVICES, OG_IMAGE, SITE_DESCRIPTION, SITE_NAME, 
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 const grotesk = Space_Grotesk({ subsets: ['latin'], variable: '--font-grotesk' });
-const instrument = Instrument_Serif({
-  subsets: ['latin'],
-  weight: '400',
-  style: ['normal', 'italic'],
-  variable: '--font-instrument',
-});
 
 export const viewport: Viewport = {
   themeColor: '#0C0D0A',
@@ -118,7 +112,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${inter.variable} ${grotesk.variable} ${instrument.variable}`}>
+    <html lang="en" className={`${inter.variable} ${grotesk.variable}`}>
       <body>
         <script
           type="application/ld+json"

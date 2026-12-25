@@ -2,8 +2,6 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import GlyphText from './glyph/GlyphText';
-import { StaticGlyph } from './glyph/Glyph';
 import { CHAPTERS, SCREENS, type Beat } from '@/lib/sdmt-panel';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -43,7 +41,7 @@ function Frame({ beat, eager = false }: { beat: FlatBeat; eager?: boolean }) {
   const t = reduce ? { duration: 0 } : { duration: 0.8, ease: EASE };
 
   return (
-    <div className="overflow-hidden rounded-tile border border-ink-3 bg-ink-2 shadow-[0_40px_120px_-40px_rgba(212,255,31,0.18)]">
+    <div className="overflow-hidden rounded-tile border border-ink-3 bg-ink-2">
       {/* Browser chrome */}
       <div className="flex items-center gap-4 border-b border-ink-3 px-4 py-3">
         <span className="flex gap-1.5" aria-hidden>
@@ -51,7 +49,7 @@ function Frame({ beat, eager = false }: { beat: FlatBeat; eager?: boolean }) {
             <span key={i} className="h-2.5 w-2.5 rounded-full bg-ink-3" />
           ))}
         </span>
-        <span className="note min-w-0 flex-1 truncate text-mute">
+        <span className="min-w-0 flex-1 truncate text-mute">
           {HOST}
           <AnimatePresence mode="wait" initial={false}>
             <motion.span
@@ -110,7 +108,7 @@ function Frame({ beat, eager = false }: { beat: FlatBeat; eager?: boolean }) {
               transition={t}
             >
               <motion.span
-                className={`label absolute ${beat.spot && beat.spot.x + beat.spot.w / 2 > VW / 2 ? 'right-0' : 'left-0'} whitespace-nowrap rounded-full bg-lime px-3 py-1.5 font-bold text-ink ${
+                className={`label absolute ${beat.spot && beat.spot.x + beat.spot.w / 2 > VW / 2 ? 'right-0' : 'left-0'} whitespace-nowrap rounded-lg bg-lime px-3 py-1.5 font-bold text-ink ${
                   ringTop > 0.14 ? '-top-10' : '-bottom-10'
                 }`}
                 key={beat.label}
@@ -158,13 +156,8 @@ export default function PanelStory() {
       {/* Story column */}
       <ol className="flex flex-col">
         {CHAPTERS.map((c, ci) => (
-          <li key={c.num} className="border-t border-ink-3 pt-16 first:border-t-0 first:pt-0 lg:pt-24">
-            <div className="mb-10 flex items-center gap-5">
-              <GlyphText text={c.num} size="clamp(2.4rem, 4vw, 3.4rem)" className="text-lime" hoverColor="var(--color-paper)" decorative interactive />
-              <div>
-                <h2 className="font-display text-[clamp(1.6rem,2.6vw,2.4rem)] font-bold uppercase leading-none tracking-tight text-balance">{c.title}</h2>
-              </div>
-            </div>
+          <li key={c.title} className="border-t border-ink-3 pt-16 first:border-t-0 first:pt-0 lg:pt-24">
+            <h2 className="mb-10 font-display text-[clamp(1.9rem,3vw,2.8rem)] font-bold leading-none tracking-tight text-balance">{c.title}</h2>
             <ol className="flex flex-col">
               {c.beats.map((b, bi) => {
                 const flat = beats.find((x) => x.chapter === ci && x.index === bi)!;
@@ -183,11 +176,8 @@ export default function PanelStory() {
                     <div className="lg:hidden">
                       <Frame beat={flat} />
                     </div>
-                    <div className={`transition-opacity duration-500 lg:max-w-md ${on ? 'lg:opacity-100' : 'lg:opacity-60'}`}>
-                      <p className="label mb-3 flex items-center gap-2 text-lime">
-                        <StaticGlyph shape="sparkle" size={12} />
-                        {b.label}
-                      </p>
+                    <div className="lg:max-w-md">
+                      <h3 className={`mb-3 font-display text-xl font-bold transition-colors duration-500 ${on ? 'text-lime' : 'text-paper'}`}>{b.label}</h3>
                       <p className="text-lg leading-[1.75] text-paper/80">{b.body}</p>
                     </div>
                   </li>
@@ -202,9 +192,7 @@ export default function PanelStory() {
       <div className="hidden lg:block">
         <div className="sticky top-[max(6rem,calc(50vh-24rem))] pb-24">
           <div className="mb-5 flex items-end justify-between gap-6">
-            <p className="label tabular-nums text-mute">
-              <span className="text-lime">{chapter.num}</span> / 0{CHAPTERS.length} · {chapter.title}
-            </p>
+            <p className="label text-mute">{chapter.title}</p>
             <div className="flex gap-1.5" aria-hidden>
               {beats.map((b, i) => (
                 <span
