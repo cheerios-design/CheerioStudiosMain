@@ -134,6 +134,8 @@ export type Project = {
    * to the guide, so a project with one needs no gallery, no guide sheets and no logo tile in the overview.
    */
   brandStory?: { guide: string };
+  /** Scroll-driven story of the work itself (components/work-story, drawn for Key Leaves). It closes on the client's logo, so the overview drops its logo tile. */
+  workStory?: boolean;
   /** Full brand guide (a standalone page in public/) and a few of its sheets as screenshots */
   guide?: { href: string; sheets: { src: string; alt: string; caption: string; width: number; height: number }[] };
   /** Interactive walkthrough subpage, featured as a card on the case study */
@@ -385,6 +387,7 @@ export const PROJECTS: Project[] = [
         path: 'products/rulon-ergonomic-saxophone-thumb-hook-rest',
       },
     ],
+    workStory: true,
     comparisonNote: 'Before: the theme that was live until the redesign launched on 7 October 2026. After: the store today.',
     footnote:
       'Sources: Shopify Analytics and the Klaviyo dashboard, figures pulled 28 Oct 2026. Measured period 28 Jul – 27 Oct 2026, against 27 Apr – 27 Jul 2026. The measured period includes back-to-school, so part of the lift is seasonal.',

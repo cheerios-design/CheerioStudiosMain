@@ -21,8 +21,9 @@ import Story from './case-study/Story';
 import Strip, { usePass, useStrip } from './case-study/Strip';
 import { LIME, PROJECTS, SITE_URL, TESTIMONIALS, type Project } from '@/lib/site';
 
-// Only the case study that has one downloads it
+// Only the case study that has one downloads its story
 const BrandStory = dynamic(() => import('./brand-story/BrandStory'));
+const WorkStory = dynamic(() => import('./work-story/WorkStory'));
 
 const CHAPTERS_ID = 'chapters';
 
@@ -36,11 +37,12 @@ function chaptersFor(project: Project, hasReviews: boolean): ChapterMeta[] {
     { id: 'results', label: 'Results', show: !!project.stats },
     { id: 'website', label: 'Website', show: !!project.preview || !!project.screens },
     { id: 'brand-story', label: 'Brand story', show: !!project.brandStory },
+    { id: 'work-story', label: 'What we did', show: !!project.workStory },
     { id: 'identity', label: 'Identity', show: !!project.gallery },
     { id: 'guide', label: 'Brand guide', show: !!project.guide },
     { id: 'compare', label: 'Before / After', show: !!project.comparisons },
     { id: 'panel', label: 'Panel', show: !!project.walkthrough },
-    { id: 'story', label: project.brandStory ? 'Project' : 'Story', show: true },
+    { id: 'story', label: project.brandStory || project.workStory ? 'Project' : 'Story', show: true },
     { id: 'review', label: 'Review', show: hasReviews },
   ]
     .filter((c) => c.show)
@@ -315,7 +317,7 @@ export default function CaseStudy({ slug }: { slug: string }) {
                 <aside
                   className="strip:flex strip:shrink-0 strip:items-end strip:gap-[3vw]"
                 >
-                  {!project.brandStory && (
+                  {!project.brandStory && !project.workStory && (
                     <div className="mb-8 aspect-[2/1] overflow-hidden rounded-tile border border-ink-3 strip:mb-0 strip:aspect-square strip:h-[min(44vh,26rem)]">
                       <ProjectLogo project={project} />
                     </div>
@@ -391,6 +393,8 @@ export default function CaseStudy({ slug }: { slug: string }) {
 
             {project.brandStory && <BrandStory meta={meta('brand-story')} guide={project.brandStory.guide} />}
 
+            {project.workStory && <WorkStory meta={meta('work-story')} />}
+
             {project.gallery && (
               <Chapter meta={meta('identity')} title="The identity">
                 <Identity gallery={project.gallery} />
@@ -411,7 +415,7 @@ export default function CaseStudy({ slug }: { slug: string }) {
               </Chapter>
             )}
 
-            <Chapter meta={meta('story')} title={project.brandStory ? 'The project' : 'The story'}>
+            <Chapter meta={meta('story')} title={project.brandStory || project.workStory ? 'The project' : 'The story'}>
               <Story sections={project.sections} />
             </Chapter>
 
