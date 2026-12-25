@@ -1,0 +1,93 @@
+/* SDMT brand story. Type and colours are the client's, from the brand guide, not the studio's. */
+.bs-stage {
+  position: relative;
+  overflow: hidden;
+  background: #15162a;
+}
+.bs-stage canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.bs-copies {
+  container-type: size;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.bs-copy {
+  position: absolute;
+  bottom: 9cqh;
+  left: 5cqw;
+  width: 29cqw;
+  color: #fdfffc;
+}
+.bs-copy[data-on='light'] {
+  color: #15162a;
+}
+.bs-copy h3 {
+  width: max-content;
+  margin: 0;
+  font-family: var(--bs-display);
+  font-size: min(4.6cqw, 13cqh);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.bs-copy p {
+  max-width: 30rem;
+  margin: 0;
+  font-family: var(--bs-body);
+  font-size: clamp(0.95rem, min(1.05cqw, 2.8cqh), 1.3rem);
+  font-weight: 500;
+  line-height: 1.5;
+}
+.bs-slot {
+  display: block;
+  overflow: hidden;
+  overflow: clip;
+}
+.bs-slot > * {
+  display: block;
+  will-change: transform;
+}
+.bs-copy h3 + .bs-slot {
+  margin-top: 1.2em;
+}
+.bs-outline {
+  color: transparent;
+  -webkit-text-stroke: max(1.5px, 0.022em) #92a2d3;
+}
+.bs-copy[data-on='light'] .bs-outline {
+  -webkit-text-stroke-color: #15162a;
+}
+
+/* Portrait: the picture sits on top, the words under it. Keep in step with `tall` in scenes.ts. */
+@container (max-aspect-ratio: 23 / 20) {
+  .bs-copy {
+    top: 67cqh;
+    bottom: auto;
+    left: 6cqw;
+    width: 88cqw;
+  }
+  .bs-copy h3 {
+    font-size: min(12cqw, 6.2cqh);
+  }
+  .bs-copy p {
+    font-size: clamp(0.95rem, min(3.6cqw, 2.1cqh), 1.35rem);
+    line-height: 1.45;
+  }
+  .bs-copy h3 + .bs-slot {
+    margin-top: 0.8em;
+  }
+}
+
+/* Less motion: every scene as a still, one under the other */
+.bs-still {
+  position: relative;
+  height: min(88svh, 60rem);
+}
