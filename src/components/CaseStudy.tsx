@@ -22,7 +22,10 @@ import Strip, { usePass, useStrip } from './case-study/Strip';
 import { LIME, PROJECTS, SITE_URL, TESTIMONIALS, type Project } from '@/lib/site';
 
 // Only the case study that has one downloads its story
-const BrandStory = dynamic(() => import('./brand-story/BrandStory'));
+const BRAND_STORIES = {
+  sdmt: dynamic(() => import('./brand-story/BrandStory')),
+  archovia: dynamic(() => import('./archovia-story/ArchoviaStory')),
+};
 const WorkStory = dynamic(() => import('./work-story/WorkStory'));
 
 const CHAPTERS_ID = 'chapters';
@@ -273,6 +276,7 @@ export default function CaseStudy({ slug }: { slug: string }) {
   const chapters = useMemo(() => chaptersFor(project, reviews.length > 0), [project, reviews.length]);
   const meta = (id: string) => chapters.find((c) => c.id === id)!;
   const host = hostOf(project.link);
+  const BrandStory = project.brandStory && BRAND_STORIES[project.brandStory.story];
 
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 200, damping: 30 });
@@ -391,7 +395,7 @@ export default function CaseStudy({ slug }: { slug: string }) {
               </Chapter>
             )}
 
-            {project.brandStory && <BrandStory meta={meta('brand-story')} guide={project.brandStory.guide} />}
+            {project.brandStory && BrandStory && <BrandStory meta={meta('brand-story')} guide={project.brandStory.guide} />}
 
             {project.workStory && <WorkStory meta={meta('work-story')} />}
 

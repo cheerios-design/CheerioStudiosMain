@@ -1,0 +1,164 @@
+/* Archovia brand story. Type and colours are the client's, from the brand guide, not the studio's. */
+.as-stage {
+  position: relative;
+  overflow: hidden;
+  background: #0e0d0c;
+}
+.as-stage canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.as-copies {
+  container-type: size;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.as-copy {
+  position: absolute;
+  bottom: 9cqh;
+  left: 5cqw;
+  width: 29cqw;
+  color: #efebe4;
+}
+.as-copy[data-on='light'] {
+  color: #0e0d0c;
+}
+.as-copy h3 {
+  width: max-content;
+  margin: 0;
+  font-family: var(--as-display);
+  font-size: min(3.35cqw, 9.5cqh);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.as-copy p {
+  max-width: 30rem;
+  margin: 0;
+  font-family: var(--as-body);
+  font-size: clamp(0.95rem, min(1.05cqw, 2.8cqh), 1.3rem);
+  font-weight: 500;
+  line-height: 1.5;
+}
+.as-slot {
+  display: block;
+  overflow: hidden;
+  overflow: clip;
+}
+.as-slot > * {
+  display: block;
+  will-change: transform;
+}
+/* Room for commas and tails. It moves with the line, so nothing is left showing once a line has gone. */
+.as-copy h3 .as-slot {
+  margin-bottom: -0.16em;
+}
+.as-copy h3 [data-rise] {
+  padding: 0.06em 0.06em 0.2em 0;
+}
+/* Until the script takes over, only the first scene shows its words */
+.as-copy:not(:first-child) [data-rise],
+.as-end [data-rise] {
+  transform: translateY(104%);
+}
+.as-still [data-rise] {
+  transform: none !important;
+}
+.as-copy h3 + .as-slot {
+  margin-top: 1.2em;
+}
+
+/* The way to the full guide, under the closing lockup */
+.as-end {
+  position: absolute;
+  right: 0;
+  bottom: 8cqh;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: var(--as-body);
+  text-align: center;
+}
+/* Room for the pill's rounded ends, which fall on part pixels */
+.as-end .as-slot {
+  padding: 0 2px;
+}
+.as-end a {
+  padding: 0.85em 1.6em;
+  border-radius: 999px;
+  background: #efebe4;
+  color: #0e0d0c;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.3;
+  pointer-events: auto;
+  transition: background-color 0.25s, color 0.25s;
+}
+.as-end a:hover {
+  background: #0e0d0c;
+  color: #efebe4;
+}
+.as-end a:focus-visible {
+  outline: 3px solid #0e0d0c;
+  outline-offset: -6px;
+  border-radius: 999px;
+}
+.as-end a:hover:focus-visible {
+  outline-color: #efebe4;
+}
+.as-end p {
+  margin: 0;
+  color: #efebe4;
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.45;
+}
+.as-note {
+  display: none;
+}
+.as-accent {
+  color: #d4878d;
+}
+.as-copy[data-on='light'] .as-accent {
+  color: #6e1a27;
+}
+
+/* Portrait: the picture sits on top, the words under it. Keep in step with `tall` in scenes.ts. */
+@container (max-aspect-ratio: 23 / 20) {
+  .as-copy {
+    top: 67cqh;
+    bottom: auto;
+    left: 6cqw;
+    width: 88cqw;
+  }
+  .as-copy h3 {
+    font-size: min(9.4cqw, 5.4cqh);
+  }
+  .as-copy p {
+    font-size: clamp(0.95rem, min(3.6cqw, 2.1cqh), 1.35rem);
+    line-height: 1.45;
+  }
+  .as-copy h3 + .as-slot {
+    margin-top: 0.8em;
+  }
+  .as-end {
+    bottom: 13cqh;
+  }
+  .as-note {
+    display: block;
+    margin-top: 1rem;
+  }
+}
+
+/* Less motion: every scene as a still, one under the other */
+.as-still {
+  position: relative;
+  height: min(88svh, 60rem);
+}
