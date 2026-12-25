@@ -9,7 +9,7 @@ import { chapterDomId, type ChapterMeta } from './Chapter';
 const STRIP_QUERY = '(min-width: 1024px) and (min-height: 600px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)';
 
 /** Pixels moved sideways per pixel scrolled. Above 1 so a long case study doesn't take forever. */
-const SPEED = 1.4;
+export const SPEED = 1.4;
 
 const subscribe = (cb: () => void) => {
   const mq = window.matchMedia(STRIP_QUERY);

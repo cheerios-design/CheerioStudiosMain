@@ -129,8 +129,11 @@ export type Project = {
   preview?: { src: string; alt: string };
   /** Brand assets shown as square tiles under the preview; bg fills around transparent images */
   gallery?: { src: string; alt: string; bg: string; caption: string; fill?: boolean }[];
-  /** Shows the scroll-driven brand story (components/brand-story, drawn for SDMT) before the identity tiles */
-  brandStory?: boolean;
+  /**
+   * Scroll-driven brand story (components/brand-story, drawn for SDMT). It covers the whole identity and ends on a link
+   * to the guide, so a project with one needs no gallery, no guide sheets and no logo tile in the overview.
+   */
+  brandStory?: { guide: string };
   /** Full brand guide (a standalone page in public/) and a few of its sheets as screenshots */
   guide?: { href: string; sheets: { src: string; alt: string; caption: string; width: number; height: number }[] };
   /** Interactive walkthrough subpage, featured as a card on the case study */
@@ -298,53 +301,7 @@ export const PROJECTS: Project[] = [
       src: '/assets/projects/sdmt-preview.webp',
       alt: 'Homepage of the SDMT website, with the headline "Film çekiyoruz" over a purple backdrop',
     },
-    brandStory: true,
-    gallery: [
-      {
-        src: '/assets/projects/sdmt-badge.webp',
-        alt: 'SDMT badge: a periwinkle camera aperture closing around an eye, ringed by the club name and "BAİBU . 2023"',
-        bg: '#15162A',
-        caption: 'Primary badge',
-      },
-      {
-        src: '/assets/projects/sdmt-lockup.webp',
-        alt: 'SDMT horizontal lockup: the aperture eye beside the SDMT wordmark, with the full club name beneath',
-        bg: '#FDFFFC',
-        caption: 'Horizontal lockup',
-      },
-      {
-        src: '/assets/projects/sdmt-badge-mono.webp',
-        alt: 'SDMT badge in single dark ink on a periwinkle background',
-        bg: '#92A2D3',
-        caption: 'Single ink on periwinkle',
-      },
-    ],
-    guide: {
-      href: '/work/sdmt-brand-identity.html',
-      sheets: [
-        {
-          src: '/assets/projects/sdmt-sheet-mark.webp',
-          width: 1400,
-          height: 1000,
-          alt: 'Brand guide sheet S-101: the SDMT badge explained as a ring of type, a seven-blade iris and an eye, with lockup, wordmark and app icon variants',
-          caption: 'The mark and lockups, sheet S-101',
-        },
-        {
-          src: '/assets/projects/sdmt-sheet-colour.webp',
-          width: 1400,
-          height: 1100,
-          alt: 'Brand guide sheet S-201: the nine-colour palette of ink, screen white, periwinkle and dusk indigo, with proportions, contrast ratings and band order',
-          caption: 'Colour, sheet S-201',
-        },
-        {
-          src: '/assets/projects/sdmt-sheet-applications.webp',
-          width: 1400,
-          height: 1100,
-          alt: 'Brand guide sheet S-701: the identity applied to the website, a lanyard badge, social post, story, reels cover and event ticket',
-          caption: 'Applications, sheet S-701',
-        },
-      ],
-    },
+    brandStory: { guide: '/work/sdmt-brand-identity.html' },
     walkthrough: {
       href: '/pages/baibu-cinema/panel/',
       title: 'Inside the panel',
@@ -368,16 +325,12 @@ export const PROJECTS: Project[] = [
         body: 'The cinema and digital media club had a committed core team and no shared way of working. Events, bank-transfer payments, applications and team tasks were spread across group chats and spreadsheets, so every screening depended on a few people remembering everything. The club also had no identity of its own to put on a poster.',
       },
       {
-        heading: 'An Aperture That Becomes an Eye',
-        body: 'The mark reads from the outside in: a ring of type, a seven-blade iris and a pupil, so the camera and the person behind it are drawn as one object. Around it sits a nine-colour palette of ink, screen white, periwinkle and dusk indigo, and a ten-sheet guide covering lockups, type and applications, from reels covers to the lanyard badges the team wears at events.',
-      },
-      {
         heading: 'Registration on the Event Page',
-        body: 'The public site carries that identity into motion and does the club\'s front-of-house work: event pages where students reserve a seat, a page for the club\'s short films with full credits, the charter and a join form. Every public form is checked on the server, rate-limited and trapped for bots, and the motion switches off for visitors who ask for reduced motion.',
+        body: 'The public site carries the identity into motion and does the club\'s front-of-house work: event pages where students reserve a seat, a page for the club\'s short films with full credits, the charter and a join form. Every public form is checked on the server, rate-limited and trapped for bots, and the motion switches off for visitors who ask for reduced motion.',
       },
       {
         heading: 'One Panel Behind It',
-        body: 'The club runs from a private panel with 11 sections behind one sign-in: events and tickets, a cash ledger, applications, tasks, announcements, films and members. Three roles see only what they need, and the database enforces that, not just the menu. The walkthrough follows one film night through it.',
+        body: 'The club runs from a private panel with 11 sections behind one sign-in: events and tickets, a cash ledger, applications, tasks, announcements, films and members. Three roles see only what they need, and the database enforces that, not just the menu.',
       },
       {
         heading: 'What the Club Has Now',

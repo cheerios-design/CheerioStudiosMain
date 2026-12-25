@@ -29,6 +29,7 @@ export class Stage {
   private canvas: HTMLCanvasElement;
   private ctx: CanvasRenderingContext2D | null = null;
   private copies: HTMLElement[][];
+  private end: HTMLElement[];
   private ro: ResizeObserver;
   private raf = 0;
   private last = 0;
@@ -40,6 +41,7 @@ export class Stage {
     this.story = new Story(fonts);
     this.canvas = root.querySelector('canvas')!;
     this.copies = [...root.querySelectorAll<HTMLElement>('[data-copy]')].map((c) => [...c.querySelectorAll<HTMLElement>('[data-rise]')]);
+    this.end = [...root.querySelectorAll<HTMLElement>('[data-end] [data-rise]')];
     this.ro = new ResizeObserver(() => this.resize());
     this.ro.observe(this.canvas);
     loadFonts(fonts).then(() => this.alive && this.paint());
@@ -84,6 +86,8 @@ export class Stage {
         el.style.transform = `translateY(${((rise - leave) * 104).toFixed(2)}%)`;
       });
     }
+    const p = ease(Math.min(1, Math.max(0, (this.story.end(this.now) - 0.5) / 0.5)));
+    this.end.forEach((el) => (el.style.transform = `translateY(${((1 - p) * 104).toFixed(2)}%)`));
   }
 
   destroy() {
