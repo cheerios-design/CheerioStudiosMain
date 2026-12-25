@@ -130,10 +130,11 @@ export type Project = {
   /** Brand assets shown as square tiles under the preview; bg fills around transparent images */
   gallery?: { src: string; alt: string; bg: string; caption: string; fill?: boolean }[];
   /**
-   * Scroll-driven brand story (components/brand-story, drawn for SDMT). It covers the whole identity and ends on a link
-   * to the guide, so a project with one needs no gallery, no guide sheets and no logo tile in the overview.
+   * Scroll-driven brand story, drawn for one client each (components/brand-story for SDMT, components/archovia-story).
+   * It covers the whole identity and ends on a link to the guide, so a project with one needs no gallery, no guide
+   * sheets and no logo tile in the overview.
    */
-  brandStory?: { guide: string };
+  brandStory?: { story: 'sdmt' | 'archovia'; guide: string };
   /** Scroll-driven story of the work itself (components/work-story, drawn for Key Leaves). It closes on the client's logo, so the overview drops its logo tile. */
   workStory?: boolean;
   /** Full brand guide (a standalone page in public/) and a few of its sheets as screenshots */
@@ -174,53 +175,7 @@ export const PROJECTS: Project[] = [
       src: '/assets/projects/archovia-preview.webp',
       alt: 'Homepage of the Archovia website, with the studio name in giant black type above a lakeside house',
     },
-    gallery: [
-      {
-        src: '/assets/projects/archovia-lockup.webp',
-        alt: 'Archovia stacked logo lockup in off-white on near-black',
-        bg: '#0E0D0C',
-        caption: 'Stacked lockup',
-      },
-      {
-        src: '/assets/projects/archovia-avatar.webp',
-        alt: 'Archovia mark in off-white on an oxblood square',
-        bg: '#6E1A27',
-        caption: 'Oxblood avatar',
-        fill: true,
-      },
-      {
-        src: '/assets/projects/archovia-mark-outline.webp',
-        alt: 'Outline version of the Archovia mark, stacked chevrons on an isometric grid, in black on off-white',
-        bg: '#EFEBE4',
-        caption: 'Outline mark',
-      },
-    ],
-    guide: {
-      href: '/work/archovia-brand-identity.html',
-      sheets: [
-        {
-          src: '/assets/projects/archovia-sheet-construction.webp',
-          width: 1400,
-          height: 1000,
-          alt: 'Brand guide sheet A-102: the Archovia mark drawn on an isometric 30° grid with its modules, bar and gap units, clear space and minimum sizes',
-          caption: 'Construction, sheet A-102',
-        },
-        {
-          src: '/assets/projects/archovia-sheet-colour.webp',
-          width: 1400,
-          height: 1100,
-          alt: 'Brand guide sheet A-201: the nine-colour palette of ink, paper, concrete greys and oxblood, with area proportions and contrast ratings',
-          caption: 'Colour, sheet A-201',
-        },
-        {
-          src: '/assets/projects/archovia-sheet-applications.webp',
-          width: 1400,
-          height: 1100,
-          alt: 'Brand guide sheet A-701: the identity applied to the website, a business card, letterhead, social post, story and an oxblood studio plaque',
-          caption: 'Applications, sheet A-701',
-        },
-      ],
-    },
+    brandStory: { story: 'archovia', guide: '/work/archovia-brand-identity.html' },
     deliverables: [
       'Logo & Brand Identity',
       'Brand Guidelines & Tokens',
@@ -303,7 +258,7 @@ export const PROJECTS: Project[] = [
       src: '/assets/projects/sdmt-preview.webp',
       alt: 'Homepage of the SDMT website, with the headline "Film çekiyoruz" over a purple backdrop',
     },
-    brandStory: { guide: '/work/sdmt-brand-identity.html' },
+    brandStory: { story: 'sdmt', guide: '/work/sdmt-brand-identity.html' },
     walkthrough: {
       href: '/pages/baibu-cinema/panel/',
       title: 'Inside the panel',
