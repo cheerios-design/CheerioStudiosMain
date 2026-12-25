@@ -1,0 +1,114 @@
+/* Key Leaves work story. Type and colours are the client's, from their design system, not the studio's. */
+.ws-stage {
+  position: relative;
+  overflow: hidden;
+  background: #003220;
+}
+.ws-stage canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.ws-copies {
+  container-type: size;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.ws-copy {
+  position: absolute;
+  bottom: 9cqh;
+  left: 5cqw;
+  width: 29cqw;
+  color: #f0f0eb;
+  --hot: #ffcd00;
+}
+.ws-copy[data-on='light'] {
+  color: #00452b;
+  --hot: #007b4b;
+}
+.ws-copy[data-on='yellow'] {
+  color: #00452b;
+  --hot: #007b4b;
+}
+.ws-copy h3 {
+  width: max-content;
+  margin: 0;
+  font-family: var(--ws-display);
+  font-size: min(5.5cqw, 14cqh);
+  font-weight: 300;
+  line-height: 0.94;
+  letter-spacing: -0.007em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.ws-copy h3 .ws-bold {
+  font-weight: 800;
+}
+.ws-hot {
+  color: var(--hot);
+}
+.ws-copy p {
+  max-width: 30rem;
+  margin: 0;
+  font-family: var(--ws-body);
+  font-size: clamp(0.95rem, min(1.08cqw, 2.8cqh), 1.3rem);
+  font-weight: 400;
+  line-height: 1.5;
+}
+.ws-copy .ws-note {
+  font-size: clamp(0.8rem, min(0.86cqw, 2.2cqh), 1rem);
+}
+.ws-slot {
+  display: block;
+  overflow: hidden;
+  overflow: clip;
+}
+.ws-slot > * {
+  display: block;
+  will-change: transform;
+}
+/* Until the script takes over, only the first scene shows its words */
+.ws-copy:not(:first-child) [data-rise] {
+  transform: translateY(104%);
+}
+.ws-still [data-rise] {
+  transform: none !important;
+}
+.ws-copy h3 + .ws-slot {
+  margin-top: 1.4em;
+}
+.ws-slot + .ws-slot:has(.ws-note) {
+  margin-top: 0.9em;
+}
+
+/* Portrait: the picture sits on top, the words under it. Keep in step with `tall` in scenes.ts. */
+@container (max-aspect-ratio: 23 / 20) {
+  .ws-copy {
+    top: 66cqh;
+    bottom: auto;
+    left: 6cqw;
+    width: 88cqw;
+  }
+  .ws-copy h3 {
+    font-size: min(12.5cqw, 5.7cqh);
+  }
+  .ws-copy p {
+    font-size: clamp(0.95rem, min(3.6cqw, 2.1cqh), 1.35rem);
+    line-height: 1.42;
+  }
+  .ws-copy .ws-note {
+    font-size: clamp(0.8rem, min(2.9cqw, 1.7cqh), 1rem);
+  }
+  .ws-copy h3 + .ws-slot {
+    margin-top: 0.7em;
+  }
+}
+
+/* Less motion: every scene as a still, one under the other */
+.ws-still {
+  position: relative;
+  height: min(88svh, 60rem);
+}
