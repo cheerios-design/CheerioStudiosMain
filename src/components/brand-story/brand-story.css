@@ -55,8 +55,66 @@
   display: block;
   will-change: transform;
 }
+/* Until the script takes over, only the first scene shows its words */
+.bs-copy:not(:first-child) [data-rise],
+.bs-end [data-rise] {
+  transform: translateY(104%);
+}
+.bs-still [data-rise] {
+  transform: none !important;
+}
 .bs-copy h3 + .bs-slot {
   margin-top: 1.2em;
+}
+
+/* The way to the full guide, under the closing lockup */
+.bs-end {
+  position: absolute;
+  right: 0;
+  bottom: 8cqh;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: var(--bs-body);
+  text-align: center;
+}
+/* Room for the pill's rounded ends, which fall on part pixels */
+.bs-end .bs-slot {
+  padding: 0 2px;
+}
+.bs-end a {
+  padding: 0.85em 1.6em;
+  border-radius: 999px;
+  background: #15162a;
+  color: #fdfffc;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.3;
+  pointer-events: auto;
+  transition: background-color 0.25s, color 0.25s;
+}
+.bs-end a:hover {
+  background: #fdfffc;
+  color: #15162a;
+}
+.bs-end a:focus-visible {
+  outline: 3px solid #fdfffc;
+  outline-offset: -6px;
+  border-radius: 999px;
+}
+.bs-end a:hover:focus-visible {
+  outline-color: #15162a;
+}
+.bs-end p {
+  margin: 0;
+  color: #15162a;
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.45;
+}
+.bs-note {
+  display: none;
 }
 .bs-outline {
   color: transparent;
@@ -83,6 +141,13 @@
   }
   .bs-copy h3 + .bs-slot {
     margin-top: 0.8em;
+  }
+  .bs-end {
+    bottom: 13cqh;
+  }
+  .bs-note {
+    display: block;
+    margin-top: 1rem;
   }
 }
 

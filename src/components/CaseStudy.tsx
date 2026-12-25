@@ -40,7 +40,7 @@ function chaptersFor(project: Project, hasReviews: boolean): ChapterMeta[] {
     { id: 'guide', label: 'Brand guide', show: !!project.guide },
     { id: 'compare', label: 'Before / After', show: !!project.comparisons },
     { id: 'panel', label: 'Panel', show: !!project.walkthrough },
-    { id: 'story', label: 'Story', show: true },
+    { id: 'story', label: project.brandStory ? 'Project' : 'Story', show: true },
     { id: 'review', label: 'Review', show: hasReviews },
   ]
     .filter((c) => c.show)
@@ -315,9 +315,11 @@ export default function CaseStudy({ slug }: { slug: string }) {
                 <aside
                   className="strip:flex strip:shrink-0 strip:items-end strip:gap-[3vw]"
                 >
-                  <div className="mb-8 aspect-[2/1] overflow-hidden rounded-tile border border-ink-3 strip:mb-0 strip:aspect-square strip:h-[min(44vh,26rem)]">
-                    <ProjectLogo project={project} />
-                  </div>
+                  {!project.brandStory && (
+                    <div className="mb-8 aspect-[2/1] overflow-hidden rounded-tile border border-ink-3 strip:mb-0 strip:aspect-square strip:h-[min(44vh,26rem)]">
+                      <ProjectLogo project={project} />
+                    </div>
+                  )}
                   <div className="strip:w-[31rem]">
                     <dl>
                       {[
@@ -387,7 +389,7 @@ export default function CaseStudy({ slug }: { slug: string }) {
               </Chapter>
             )}
 
-            {project.brandStory && <BrandStory meta={meta('brand-story')} />}
+            {project.brandStory && <BrandStory meta={meta('brand-story')} guide={project.brandStory.guide} />}
 
             {project.gallery && (
               <Chapter meta={meta('identity')} title="The identity">
@@ -409,7 +411,7 @@ export default function CaseStudy({ slug }: { slug: string }) {
               </Chapter>
             )}
 
-            <Chapter meta={meta('story')} title="The story">
+            <Chapter meta={meta('story')} title={project.brandStory ? 'The project' : 'The story'}>
               <Story sections={project.sections} />
             </Chapter>
 

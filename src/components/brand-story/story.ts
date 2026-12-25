@@ -88,6 +88,12 @@ export class Story {
     return out;
   }
 
+  /** How far the closing scene has printed, for the link under it */
+  end(progress: number) {
+    this.t = clamp(progress) * this.total;
+    return this.show(this.beats[this.beats.length - 1]).in;
+  }
+
   draw(ctx: CanvasRenderingContext2D, progress: number) {
     const { L, fonts: f } = this;
     const t = (this.t = clamp(progress) * this.total);
